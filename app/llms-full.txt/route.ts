@@ -8,7 +8,7 @@ import { TECH_STACK } from "@/data/tech-stack";
 function getContent() {
   const aboutText = `## About
 
-June Chakma is a frontend-focused fullstack developer with expertise in React.js, Next.js, Flutter, and JavaScript — building web and mobile applications with a focus on clean architecture and attention to detail.
+June Chakma is a fullstack developer (frontend, backend, and mobile) with expertise in React.js, Next.js, Node.js, Flutter, and JavaScript — building web and mobile applications with a focus on clean architecture and attention to detail.
 
 - Co-founder of **Wydiz** — a results-driven web studio delivering premium websites in a 7–10 day sprint: clear offers, clean design, strong CTAs, and mobile-first performance built for businesses that need results, not just aesthetics.
 - Delivered projects for 25+ international clients on Fiverr and Upwork; worked as Jr. Frontend Developer at CompileQ and currently serving as Lab In-Charge & Assistant to the Dean at UCSI University BD.

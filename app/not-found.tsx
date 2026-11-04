@@ -3,7 +3,7 @@ import { ArrowLeftIcon } from "lucide-react";
 
 export default function NotFound() {
   return (
-    <div className="mx-auto md:max-w-3xl border-x border-edge min-h-[80vh] flex flex-col">
+    <div className="mx-auto md:max-w-4xl border-x border-edge min-h-[80vh] flex flex-col">
 
       {/* Diagonal pattern strip */}
       <div

@@ -10,7 +10,7 @@ import { SimpleTooltip } from "@/components/ui/tooltip";
 export function SiteHeader() {
   return (
     <header className="sticky top-0 z-50 w-full overflow-x-hidden bg-background px-2 pt-2">
-      <div className="screen-line-before screen-line-after mx-auto flex h-12 max-w-3xl items-center justify-between gap-4 border-x border-edge px-4">
+      <div className="screen-line-before screen-line-after mx-auto flex h-12 max-w-4xl items-center justify-between gap-4 border-x border-edge px-4">
         <Link href="/" className="flex-1" aria-label="Home">
           <Image
             src="/images/logo-balck.png"

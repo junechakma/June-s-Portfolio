@@ -37,7 +37,7 @@ const JOB_ICONS: Record<string, React.ReactNode> = {
 export default async function Home() {
   const contributions = await getGitHubContributions();
   return (
-    <div className="mx-auto md:max-w-3xl">
+    <div className="mx-auto md:max-w-4xl">
 
       {/* ── Cover Banner ─────────────────────────────────────── */}
       <div

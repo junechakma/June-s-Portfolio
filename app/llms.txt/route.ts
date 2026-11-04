@@ -13,7 +13,7 @@ const content = `# june-chakma.vercel.app
 
 ## Sections
 
-- About: Frontend-focused fullstack developer specializing in React, Next.js, Flutter, and AI-powered tooling. Co-founder of Wydiz. 25+ international freelance clients. Lab In-Charge at UCSI University BD. B-JET program Web Developer.
+- About: Fullstack developer (frontend, backend, mobile) specializing in React, Next.js, Node.js, Flutter, and AI-powered tooling. Co-founder of Wydiz. 25+ international freelance clients. Lab In-Charge at UCSI University BD. B-JET program Web Developer.
 - Experience: UCSI University Bangladesh, Freelance (Fiverr/Upwork), Daffodil International University, CompileQ.
 - Education: M.Sc. & B.Sc. in Educational Technology and Engineering — University of Frontier Technology, Bangladesh.
 - Tech Stack: Next.js, React, TypeScript, Flutter, Dart, Tailwind CSS, Firebase, Framer Motion, Three.js, GSAP, Supabase, PostgreSQL, Blender, Claude, Gemini.

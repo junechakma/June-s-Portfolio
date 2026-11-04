@@ -23,7 +23,7 @@ export default async function ProjectsPage({
       : PROJECTS;
 
   return (
-    <div className="mx-auto md:max-w-3xl border-x border-edge min-h-screen">
+    <div className="mx-auto md:max-w-4xl border-x border-edge min-h-screen">
       <div className="screen-line-after flex items-center justify-between px-4 py-2">
         <Link
           href="/"

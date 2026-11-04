@@ -81,7 +81,7 @@ function Separator() {
 export function SiteFooter() {
   return (
     <footer className="max-w-screen overflow-x-hidden px-2">
-      <div className="screen-line-before mx-auto border-x border-edge pt-4 md:max-w-3xl">
+      <div className="screen-line-before mx-auto border-x border-edge pt-4 md:max-w-4xl">
 
         {/* Top section: centered text */}
         <div className="px-4 pb-4 text-center">

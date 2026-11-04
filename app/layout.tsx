@@ -4,6 +4,7 @@ import "./globals.css";
 import { Providers } from "@/components/providers";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
+import { Mascot } from "@/components/mascot";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -17,7 +18,7 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: "June Chakma",
-  description: "Web Developer & App Developer",
+  description: "Fullstack Developer — web, backend & mobile apps",
 };
 
 export default function RootLayout({
@@ -38,6 +39,7 @@ export default function RootLayout({
             {children}
           </main>
           <SiteFooter />
+          <Mascot />
         </Providers>
       </body>
     </html>
