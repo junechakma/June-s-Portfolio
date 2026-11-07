@@ -1,4 +1,3 @@
-import Image from "next/image";
 import { Panel, PanelContent, PanelHeader, PanelTitle } from "@/components/panel";
 import { Separator } from "@/components/separator";
 import { ProfileAvatar } from "@/components/profile-avatar";
@@ -7,13 +6,14 @@ import { IntroItem, IntroItemIcon, IntroItemContent, IntroItemLink } from "@/com
 import { LocalTimeItem } from "@/components/overview/local-time-item";
 import {
   BriefcaseBusinessIcon, LightbulbIcon, MapPinIcon,
-  MailIcon, PhoneIcon, MarsIcon, ArrowUpRightIcon, ArrowRightIcon,
+  MailIcon, PhoneIcon, MarsIcon, ArrowRightIcon,
+  FlaskConicalIcon,
 } from "lucide-react";
 import { Icons } from "@/components/icons";
 import { SimpleTooltip } from "@/components/ui/tooltip";
 // import { AsciiRain } from "@/components/ascii-rain";
 // import { ScrambleText } from "@/components/scramble-text";
-import { SnakeGame } from "@/components/snake-game";
+import { GameCover } from "@/components/game-cover";
 import { GitHubContributionGraph } from "@/components/github-contributions";
 import { getGitHubContributions } from "@/data/github-contributions";
 import { USER } from "@/data/user";
@@ -25,7 +25,9 @@ import { ACHIEVEMENTS } from "@/data/achievements";
 import { ExperienceItem } from "@/components/experience-item";
 import { AchievementItem } from "@/components/achievement-item";
 import { PROJECTS } from "@/data/projects";
-import { TECH_STACK } from "@/data/tech-stack";
+import { TechStackCarousel } from "@/components/tech-stack-carousel";
+import { RESEARCH } from "@/data/research";
+import { CollapsibleSection } from "@/components/collapsible-section";
 import { ProjectCard } from "@/components/project-card";
 import Link from "next/link";
 
@@ -61,7 +63,7 @@ export default async function Home() {
             className="font-mono text-3xl font-bold tracking-tight text-foreground/30"
           />
         </div> */}
-        <SnakeGame className="absolute inset-0 w-full h-full" />
+        <GameCover className="absolute inset-0 w-full h-full" />
       </div>
 
       <div className="relative h-0 screen-line-after" />
@@ -172,36 +174,27 @@ export default async function Home() {
       {/* ── Social Links ─────────────────────────────────────── */}
       <Panel>
         <h2 className="sr-only">Social Links</h2>
-        <div className="relative">
-          <div className="pointer-events-none absolute inset-0 -z-10 hidden sm:grid sm:grid-cols-2">
-            <div className="border-r border-edge" />
-            <div />
-          </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2">
-            {SOCIAL_LINKS.map(({ icon, label, sub, href, iconSize }) => {
-              const IconComponent = Icons[icon as keyof typeof Icons];
-              return (
-                <a
-                  key={label}
-                  href={href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group/link flex cursor-pointer items-center gap-4 p-4 pr-2 transition-colors select-none max-sm:screen-line-before max-sm:screen-line-after odd:sm:screen-line-before odd:sm:screen-line-after"
-                >
-                  <div className="relative flex size-12 shrink-0 items-center justify-center rounded-xl bg-accent">
-                    <IconComponent className={iconSize ?? "size-6"} />
-                    <div className="pointer-events-none absolute inset-0 rounded-xl ring-1 ring-black/10 ring-inset dark:ring-white/10" />
-                  </div>
-                  <div className="flex-1">
-                    <p className="font-medium underline-offset-4 group-hover/link:underline">{label}</p>
-                    <p className="text-sm text-muted-foreground">{sub}</p>
-                  </div>
-                  <ArrowUpRightIcon className="size-4 text-muted-foreground" />
-                </a>
-              );
-            })}
-          </div>
-        </div>
+        <ul className="flex flex-wrap items-center gap-2 p-4 select-none">
+          {SOCIAL_LINKS.map(({ icon, label, sub, href, iconSize }) => {
+            const IconComponent = Icons[icon as keyof typeof Icons];
+            return (
+              <li key={label}>
+                <SimpleTooltip content={`${label} · ${sub}`}>
+                  <a
+                    href={href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={label}
+                    className="relative flex size-11 items-center justify-center rounded-xl bg-accent transition-transform hover:scale-110"
+                  >
+                    <IconComponent className={iconSize ?? "size-5"} />
+                    <span className="pointer-events-none absolute inset-0 rounded-xl ring-1 ring-black/10 ring-inset dark:ring-white/10" />
+                  </a>
+                </SimpleTooltip>
+              </li>
+            );
+          })}
+        </ul>
       </Panel>
 
       <Separator />
@@ -212,6 +205,7 @@ export default async function Home() {
           <PanelTitle>About</PanelTitle>
         </PanelHeader>
         <PanelContent>
+          <CollapsibleSection>
           <ul className="space-y-2">
             {USER.about
               .split("\n")
@@ -235,6 +229,7 @@ export default async function Home() {
                 );
               })}
           </ul>
+          </CollapsibleSection>
         </PanelContent>
       </Panel>
 
@@ -264,30 +259,7 @@ export default async function Home() {
             "bg-[radial-gradient(var(--dot-fg)_1px,transparent_0)] bg-[size:10px_10px]",
           ].join(" ")}
         >
-          <ul className="flex flex-wrap gap-4 select-none">
-            {TECH_STACK.map(({ name, href, iconUrl, theme }) => (
-              <li key={name}>
-                <SimpleTooltip content={name}>
-                  <a
-                    href={href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={name}
-                    className="block transition-transform hover:scale-110"
-                  >
-                    <Image
-                      src={iconUrl}
-                      alt={`${name} icon`}
-                      width={32}
-                      height={32}
-                      unoptimized
-                      className={`h-8 w-8 object-contain${theme ? " dark:invert" : ""}`}
-                    />
-                  </a>
-                </SimpleTooltip>
-              </li>
-            ))}
-          </ul>
+          <TechStackCarousel />
         </PanelContent>
       </Panel>
 
@@ -325,6 +297,24 @@ export default async function Home() {
             <ArrowRightIcon className="size-3.5" />
           </Link>
         </div>
+      </Panel>
+
+      <Separator />
+
+      {/* ── Ongoing Research ─────────────────────────────────── */}
+      <Panel id="research">
+        <PanelHeader>
+          <PanelTitle>Ongoing Research</PanelTitle>
+        </PanelHeader>
+        <PanelContent className="p-0">
+          {RESEARCH.map((item) => (
+            <AchievementItem
+              key={item.id}
+              achievement={item}
+              icon={<FlaskConicalIcon className="size-3.5" />}
+            />
+          ))}
+        </PanelContent>
       </Panel>
 
       <Separator />

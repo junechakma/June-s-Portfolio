@@ -18,6 +18,7 @@ import {
   LayersIcon,
   CodeIcon,
   ArrowUpRightIcon,
+  FlaskConicalIcon,
 } from "lucide-react";
 import { SOCIAL_LINKS } from "@/data/social-links";
 import { PROJECTS } from "@/data/projects";
@@ -82,6 +83,7 @@ export function CommandMenu({
       items: [
         { label: "About", icon: <UserIcon className="size-4" />, onSelect: () => scrollTo("about"), keywords: ["bio", "intro"], kind: "page" },
         { label: "Stack", icon: <LayersIcon className="size-4" />, onSelect: () => scrollTo("stack"), keywords: ["tech", "tools"], kind: "page" },
+        { label: "Research", icon: <FlaskConicalIcon className="size-4" />, onSelect: () => scrollTo("research"), keywords: ["chakma", "paper", "ongoing"], kind: "page" },
         { label: "Experience", icon: <BriefcaseIcon className="size-4" />, onSelect: () => scrollTo("experience"), keywords: ["work", "job"], kind: "page" },
         { label: "Education", icon: <GraduationCapIcon className="size-4" />, onSelect: () => scrollTo("education"), keywords: ["university", "degree"], kind: "page" },
         { label: "Achievements", icon: <TrophyIcon className="size-4" />, onSelect: () => scrollTo("achievements"), keywords: ["awards", "paper"], kind: "page" },

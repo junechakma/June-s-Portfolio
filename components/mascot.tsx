@@ -45,14 +45,14 @@ type Feature = {
   cLon: number;
   cLat: number;
 };
-type Tint = "pink" | "red" | "blue" | "green";
+// Monochrome tones (see `.mascot[data-mood]` in globals.css): base, hot = harsh, cold = faded, sour = muddy.
+type Tint = "base" | "hot" | "cold" | "sour";
 type MouthKind = "smile" | "laugh" | "o" | "breath" | "wavy" | "smirk" | "flat" | "frown" | "tremble" | "grin" | "yawn";
 type Fx = "tears" | "sweat" | "hearts" | "sparkles" | "question" | "vein" | "steam" | "zzz";
-type Body = "jump" | "wobble" | "pop" | "sleep" | "bounce" | "shake" | "droop" | "sway" | "scrollDown" | "scrollUp" | "skim";
+type Body = "wobble" | "pop" | "sleep" | "bounce" | "shake" | "droop" | "sway" | "scrollDown" | "scrollUp" | "skim";
 type Expression = {
   name: string;
   tint: Tint;
-  ink: string;
   features: Feature[];
   mouth?: MouthKind;
   fx?: Fx[];
@@ -62,13 +62,11 @@ type Expression = {
   trigger: string;
 };
 
-const INK = "#3f4a63";
-const TINTS: Record<Tint, [string, string, string]> = {
-  pink: ["#fbd9ef", "#f5c2e7", "#e79fcf"],
-  red: ["#d96a64", "#c4504c", "#a83b3a"],
-  blue: ["#d4defe", "#b0c0fc", "#8ea4f2"],
-  green: ["#d5f0c4", "#a9d98f", "#82c06a"],
-};
+// Colours come from CSS tokens so the mascot inverts with the site theme.
+const INK = "var(--m-ink)";
+const PAPER = "var(--m-2)";
+const FX = "var(--m-fx)";
+const HALO = "var(--m-halo)";
 
 function toLonLat(x: number, y: number): Pt {
   const lat = Math.asin(clamp((AY - y) / R, -1, 1));
@@ -180,19 +178,19 @@ const A = (x1: number, y1: number, qx: number, qy: number, x2: number, y2: numbe
   makeFeature(arcPts(x1, y1, qx, qy, x2, y2), false, { stroke: sw });
 const brow = (x1: number, y1: number, x2: number, y2: number, sw = 3.2) =>
   makeFeature(linePts(x1, y1, x2, y2), false, { stroke: sw, eye: false });
-const white = (cx: number, cy: number, rx: number, ry: number) =>
-  makeFeature(ellipsePts(cx, cy, rx, ry, 0), true, { color: "#ffffff" });
-const heart = (cx: number, cy: number, size: number) =>
-  makeFeature(heartPts(cx, cy, size), true, { color: "#e0457b" });
-const star = (cx: number, cy: number, r: number) => makeFeature(starPts(cx, cy, r), true, { color: "#f7c331" });
+const white = (cx: number, cy: number, rx: number, ry: number) => makeFeature(ellipsePts(cx, cy, rx, ry, 0), true);
+const pupil = (cx: number, cy: number, rx: number, ry: number) =>
+  makeFeature(ellipsePts(cx, cy, rx, ry, 0), true, { color: PAPER });
+const heart = (cx: number, cy: number, size: number) => makeFeature(heartPts(cx, cy, size), true);
+const star = (cx: number, cy: number, r: number) => makeFeature(starPts(cx, cy, r), true);
+// Blush in monochrome: a soft wash of the face ink.
 const blush = (cx: number, cy: number) =>
-  makeFeature(ellipsePts(cx, cy, 5, 3, 0), true, { eye: false, color: "#f08ab8", opacity: 0.55 });
+  makeFeature(ellipsePts(cx, cy, 5, 3, 0), true, { eye: false, opacity: 0.22 });
 const blushBig = (cx: number, cy: number) =>
-  makeFeature(ellipsePts(cx, cy, 6.5, 3.8, 0), true, { eye: false, color: "#f08ab8", opacity: 0.75 });
+  makeFeature(ellipsePts(cx, cy, 6.5, 3.8, 0), true, { eye: false, opacity: 0.34 });
 
 type Opts = {
   tint?: Tint;
-  ink?: string;
   mouth?: MouthKind;
   fx?: Fx[];
   look?: [number, number];
@@ -203,8 +201,7 @@ type Opts = {
 const E = (name: string, features: Feature[], o: Opts = {}): Expression => ({
   name,
   features,
-  tint: o.tint ?? "pink",
-  ink: o.ink ?? INK,
+  tint: o.tint ?? "base",
   mouth: o.mouth,
   fx: o.fx,
   look: o.look,
@@ -244,12 +241,11 @@ export const EXPRESSIONS: Expression[] = [
   E("Bored", [P(55, 45, 14, 6, -6), P(75, 47, 12, 6, 10)], { idle: true }),
   E("Smirk", [P(58, 46, 6, 15, -14), L(70, 48, 82, 43, 3.8)], { idle: true, mouth: "smirk" }),
   E("Little", [P(56, 50, 5, 9), P(70, 50, 5, 9)], { idle: true }),
-  E("Cool", [P(53, 44, 7, 18, -15), P(70, 48, 7, 16, 15)], { idle: true, tint: "blue", mouth: "smirk" }),
+  E("Cool", [P(53, 44, 7, 18, -15), P(70, 48, 7, 16, 15)], { idle: true, tint: "cold", mouth: "smirk" }),
 
   // ── Reactions ──
   E("Happy", [A(49, 52, 55, 41, 61, 52, 4), A(69, 52, 75, 41, 81, 52, 4), blush(46, 62), blush(84, 62)], {
     mouth: "laugh",
-    body: "jump",
     trigger: "Click him or the page (1–3 pats), tab return, or scroll back to the top.",
   }),
   E("Surprised", [O(55, 46, 6.5, 9), O(76, 46, 6.5, 9)], {
@@ -260,7 +256,7 @@ export const EXPRESSIONS: Expression[] = [
   E("Dizzy", [L(50, 42, 60, 52, 4), L(60, 42, 50, 52, 4), L(70, 42, 80, 52, 4), L(80, 42, 70, 52, 4)], {
     mouth: "wavy",
     body: "wobble",
-    trigger: "Drag on the page, click-spam, spin him too much, or scroll very fast.",
+    trigger: "Spin him too much, or scroll very fast.",
   }),
   E("Sleepy", [L(50, 53, 60, 53, 3.8), L(70, 53, 80, 53, 3.8)], {
     mouth: "breath",
@@ -277,7 +273,7 @@ export const EXPRESSIONS: Expression[] = [
     mouth: "grin",
     fx: ["sparkles"],
     body: "bounce",
-    trigger: "Press Enter, mash the keyboard, or at the greeting.",
+    trigger: "Press Enter, mash the keyboard, click the page a lot, or at the greeting.",
   }),
   E("Suspicious", [P(54, 47, 12, 5, -3), P(74, 46, 12, 5, 3), brow(47, 40, 62, 43), brow(68, 40, 83, 38)], {
     mouth: "flat",
@@ -286,23 +282,20 @@ export const EXPRESSIONS: Expression[] = [
     trigger: "Hover in and out of him quickly, or right-click.",
   }),
   E("Jealous", [P(54, 47, 11, 6, 10), P(74, 45, 11, 6, -10), brow(47, 38, 60, 43), brow(69, 43, 82, 38)], {
-    tint: "green",
-    ink: "#1d4a2f",
+    tint: "sour",
     mouth: "frown",
     look: [5, 1],
     trigger: "Click a link or button instead of him.",
   }),
   E("Angry", [L(46, 38, 60, 50, 4.6), L(84, 38, 70, 50, 4.6)], {
-    tint: "red",
-    ink: "#4a0f0f",
+    tint: "hot",
     mouth: "wavy",
     fx: ["vein"],
     body: "shake",
-    trigger: "Pat him 8–9 times quickly, or type in CapsLock.",
+    trigger: "Pat him 8–9 times quickly.",
   }),
   E("Furious", [L(44, 35, 61, 51, 5.4), L(86, 35, 69, 51, 5.4)], {
-    tint: "red",
-    ink: "#4a0f0f",
+    tint: "hot",
     mouth: "tremble",
     fx: ["vein", "steam"],
     body: "shake",
@@ -314,13 +307,13 @@ export const EXPRESSIONS: Expression[] = [
     trigger: "Pat him 6–7 times.",
   }),
   E("Sad", [P(54, 47, 6, 15, 24), P(74, 46, 6, 15, -24)], {
-    tint: "blue",
+    tint: "cold",
     mouth: "frown",
     body: "droop",
     trigger: "Move the cursor out of the window for 2.5 seconds.",
   }),
   E("Crying", [P(54, 47, 6, 13, 24), P(74, 46, 6, 13, -24)], {
-    tint: "blue",
+    tint: "cold",
     mouth: "tremble",
     fx: ["tears"],
     body: "droop",
@@ -337,7 +330,7 @@ export const EXPRESSIONS: Expression[] = [
     look: [-4, 4],
     trigger: "Hover on him for about 2 seconds.",
   }),
-  E("Scared", [white(55, 45, 7.5, 10), O(55, 46, 2.6, 3.6), white(75, 44, 7.5, 10), O(75, 45, 2.6, 3.6)], {
+  E("Scared", [white(55, 45, 7.5, 10), pupil(55, 46, 2.6, 3.6), white(75, 44, 7.5, 10), pupil(75, 45, 2.6, 3.6)], {
     mouth: "tremble",
     fx: ["sweat"],
     body: "shake",
@@ -424,7 +417,122 @@ export const EXPRESSIONS: Expression[] = [
 ];
 
 const BY_NAME = Object.fromEntries(EXPRESSIONS.map((e) => [e.name, e])) as Record<string, Expression>;
-const IDLE_POOL = EXPRESSIONS.filter((e) => e.idle && e.name !== "Neutral").map((e) => e.name);
+
+// ── Emotional model ───────────────────────────────────────────────────────
+// How strongly a face holds the stage: a weaker reaction can't interrupt a stronger one, so a
+// passing scroll never wipes out a tantrum, and hovering doesn't make an angry mascot curious.
+const PRIORITY: Record<string, number> = {
+  Furious: 9,
+  Angry: 8,
+  Scared: 8,
+  Crying: 7,
+  Dizzy: 6,
+  Sad: 6,
+  Annoyed: 6,
+  Sulking: 5,
+  Nervous: 5,
+  Phew: 5,
+  Love: 4,
+  Laughing: 4,
+  Reading: 2,
+  Curious: 2,
+  Focused: 2,
+  Yawning: 2,
+  Looking: 1,
+  Sleepy: 1,
+};
+const prio = (name: string | null) => (name ? (PRIORITY[name] ?? 3) : 0);
+
+// [valence, arousal] each reaction adds to the underlying mood. The mood decays slowly and
+// colours everything else: resting face, idle faces, breathing rate, blink rate, sleepiness.
+const AFFECT: Record<string, [number, number]> = {
+  Happy: [0.25, 0.3],
+  Excited: [0.3, 0.6],
+  Love: [0.4, 0.3],
+  Laughing: [0.35, 0.5],
+  Proud: [0.25, 0.2],
+  Shy: [0.15, 0.1],
+  Starstruck: [0.3, 0.5],
+  Impressed: [0.2, 0.3],
+  Phew: [0.1, -0.2],
+  Surprised: [0, 0.35],
+  Curious: [0.05, 0.15],
+  Thinking: [0, 0.1],
+  Confused: [-0.05, 0.2],
+  Determined: [0, 0.3],
+  Jealous: [-0.15, 0.2],
+  Suspicious: [-0.1, 0.15],
+  Annoyed: [-0.3, 0.3],
+  Angry: [-0.5, 0.6],
+  Furious: [-0.7, 0.8],
+  Sulking: [-0.15, -0.2],
+  Sad: [-0.3, -0.2],
+  Crying: [-0.5, 0],
+  Scared: [-0.2, 0.7],
+  Nervous: [-0.1, 0.4],
+  Dizzy: [-0.1, 0.4],
+  Yawning: [0, -0.3],
+  Sleepy: [0, -0.5],
+};
+
+// Idle faces grouped by the feeling they express; the current mood weights which group is drawn.
+const VIBES: Record<"bright" | "grumpy" | "low" | "high" | "plain", string[]> = {
+  bright: ["Calm", "Wink", "Wink II", "Smirk", "Cool", "Mischievous", "Round", "Big eye", "Smug"],
+  grumpy: ["Bored", "Doubt", "Wary", "Squint", "Deadpan", "Flat", "Serious", "Suspicious"],
+  low: ["Drowsy", "Bored", "Little", "Tired", "Small", "Tiny"],
+  high: ["Alert", "Wide", "Tall", "Stretch", "Curious", "Peek"],
+  plain: ["Small", "Round", "Dots", "Little", "Thinking", "Peek", "Worried", "Tall"],
+};
+
+const pick = <T,>(xs: T[]) => xs[Math.floor(Math.random() * xs.length)];
+
+function pickIdle(v: number, a: number) {
+  const w = {
+    bright: Math.max(0, v) * 2 + 0.2,
+    grumpy: Math.max(0, -v) * 2 + 0.08,
+    low: Math.max(0, -a) * 2 + 0.1,
+    high: Math.max(0, a) * 2 + 0.1,
+    plain: 0.6,
+  };
+  let r = Math.random() * Object.values(w).reduce((s, x) => s + x, 0);
+  for (const [k, x] of Object.entries(w) as [keyof typeof VIBES, number][]) {
+    r -= x;
+    if (r <= 0) return pick(VIBES[k]);
+  }
+  return "Neutral";
+}
+
+/** The face he settles into when nothing is happening: lingering feelings show here. */
+function restFace(v: number, a: number) {
+  if (v < -0.45) return "Sulking";
+  if (v < -0.2) return "Bored";
+  if (a < -0.45) return "Drowsy";
+  if (v > 0.45) return "Calm";
+  return "Neutral";
+}
+
+type Energy = "low" | "mid" | "high";
+const energyOf = (a: number): Energy => (a > 0.35 ? "high" : a < -0.3 ? "low" : "mid");
+const BREATH: Record<Energy, string> = { low: "4.6s", mid: "3.1s", high: "1.4s" };
+
+// Long-term memory: how fond he is of you, across visits.
+type Memory = { aff: number; visits: number; last: number };
+const MEMORY_KEY = "mascot:v1";
+function loadMemory(): Memory {
+  try {
+    const raw = localStorage.getItem(MEMORY_KEY);
+    if (raw) {
+      const j = JSON.parse(raw);
+      return { aff: clamp(Number(j.aff) || 0, 0, 1), visits: Number(j.visits) || 0, last: Number(j.last) || 0 };
+    }
+  } catch {}
+  return { aff: 0.2, visits: 0, last: 0 };
+}
+function saveMemory(m: Memory) {
+  try {
+    localStorage.setItem(MEMORY_KEY, JSON.stringify(m));
+  } catch {}
+}
 
 // ── Projection ────────────────────────────────────────────────────────────
 function project(lon: number, lat: number, yaw: number, pitch: number) {
@@ -540,64 +648,64 @@ function mouthGeom(kind: MouthKind, o: number): { pts: [number, number][]; close
 }
 
 // ── Body animation per expression ─────────────────────────────────────────
-const IDLE_BOB: TargetAndTransition = { y: [0, -2, 0], transition: { duration: 3.2, repeat: Infinity } };
-function bodyAnim(body?: Body): TargetAndTransition {
-  switch (body) {
-    case "jump":
-      return { y: [0, -18, 0, -7, 0], scaleY: [1, 1.08, 0.92, 1.02, 1], transition: { duration: 0.65 } };
-    case "wobble":
-      return { rotate: [0, -9, 9, -9, 9, 0], transition: { duration: 0.6, repeat: Infinity } };
-    case "pop":
-      return { scale: 1.1, y: -4 };
-    case "sleep":
-      return { scaleY: [1, 0.96, 1], transition: { duration: 3, repeat: Infinity } };
-    case "bounce":
-      return { y: [0, -9, 0], scaleY: [1, 1.05, 0.95], transition: { duration: 0.5, repeat: Infinity } };
-    case "shake":
-      return { x: [0, -2.5, 2.5, -2.5, 2.5, 0], transition: { duration: 0.35, repeat: Infinity } };
-    case "droop":
-      return { y: [0, 2, 0], scaleY: [1, 0.95, 1], transition: { duration: 3.5, repeat: Infinity } };
-    case "scrollDown":
-      return { y: [0, 4, 0], scaleY: [1, 1.08, 1], scaleX: [1, 0.96, 1], transition: { duration: 0.5, repeat: Infinity } };
-    case "scrollUp":
-      return { y: [0, -5, 0], scaleY: [1, 0.92, 1], scaleX: [1, 1.05, 1], transition: { duration: 0.5, repeat: Infinity } };
-    case "skim":
-      return { x: [-4, 4, -4], rotate: [-4, 4, -4], transition: { duration: 0.6, repeat: Infinity } };
-    case "sway":
-      return { x: [-3, 3, -3], transition: { duration: 1.4, repeat: Infinity } };
-    default:
-      return IDLE_BOB;
-  }
-}
+// Constant objects so re-renders never restart a running animation.
+const BODY: Record<Body | "idle", TargetAndTransition> = {
+  idle: {
+    y: [0, -1.5, 0],
+    x: 0,
+    rotate: 0,
+    scale: 1,
+    scaleX: 1,
+    scaleY: 1,
+    transition: { default: { duration: 0.4 }, y: { duration: 3.4, repeat: Infinity, ease: "easeInOut" } },
+  },
+  wobble: { rotate: [0, -9, 9, -9, 9, 0], transition: { duration: 0.6, repeat: Infinity } },
+  pop: { scale: 1.1, y: -4 },
+  sleep: { scaleY: [1, 0.96, 1], transition: { duration: 3, repeat: Infinity } },
+  bounce: { y: [0, -9, 0], scaleY: [1, 1.05, 0.95], transition: { duration: 0.5, repeat: Infinity } },
+  shake: { x: [0, -2.5, 2.5, -2.5, 2.5, 0], transition: { duration: 0.35, repeat: Infinity } },
+  droop: { y: [0, 2, 0], scaleY: [1, 0.95, 1], transition: { duration: 3.5, repeat: Infinity } },
+  scrollDown: { y: [0, 4, 0], scaleY: [1, 1.08, 1], scaleX: [1, 0.96, 1], transition: { duration: 0.5, repeat: Infinity } },
+  scrollUp: { y: [0, -5, 0], scaleY: [1, 0.92, 1], scaleX: [1, 1.05, 1], transition: { duration: 0.5, repeat: Infinity } },
+  skim: { x: [-4, 4, -4], rotate: [-4, 4, -4], transition: { duration: 0.6, repeat: Infinity } },
+  sway: { x: [-3, 3, -3], transition: { duration: 1.4, repeat: Infinity } },
+};
 
 // ── Live mascot ───────────────────────────────────────────────────────────
 /**
- * A pink blob that lives in the corner.
- * - Spin: grab him and drag for a free 360° spin with momentum. Double-click for a flip.
- * - Pat him: 1–3 happy, 4–5 love, 6–7 annoyed, 8+ angry, then sulking.
- * - Keyboard: Enter, Escape, Backspace, Tab, ⌘K, typing, CapsLock, arrows, key-mashing.
+ * A monochrome blob that lives in the corner and has feelings.
+ *
+ * Under the faces sits a small emotional model: every reaction nudges a mood (valence × arousal)
+ * that decays over time and drives his resting face, idle faces, breathing, blinking and how
+ * soon he gets sleepy. Faces have priorities so strong feelings aren't interrupted by trivia, and
+ * he remembers how fond he is of you between visits.
+ *
+ * - Spin: grab and drag for a free 360° spin with momentum. Double-click for a flip.
+ * - Pat him: happy → love → annoyed → angry → sulking. Pat or hover a sulking mascot to make up.
+ * - Keyboard: Enter, Escape, Backspace, Tab, ⌘K, typing, arrows, key-mashing.
  * - Hover: curious → shy → love; in and out quickly → suspicious; links → curious.
- * - Text selection: he reads it (short), is impressed (longer) or starstruck (very long).
- * - Also: greets you, jealous if you click something else, sad if you leave the window,
- *   proud at the bottom of the page, yawns then sleeps, tries on faces when idle.
+ * - Lunge the cursor at him and he flinches. Leave the window and he gets sad, then cries.
+ * - Text selection, scrolling, theme changes, tab return, idle yawns and sleep.
  */
 export function Mascot() {
   const ref = useRef<HTMLDivElement>(null);
   const [override, setOverride] = useState<string | null>(null);
   const [idleName, setIdleName] = useState("Neutral");
   const [blink, setBlink] = useState(false);
-  const [jump, setJump] = useState(0);
+  const [energy, setEnergy] = useState<Energy>("mid");
   const [grabbing, setGrabbing] = useState(false);
   const [scrollBody, setScrollBody] = useState<Body | undefined>();
 
   const eyeX = useMotionValue(0);
   const eyeY = useMotionValue(0);
-  const sx = useSpring(eyeX, { stiffness: 220, damping: 18 });
-  const sy = useSpring(eyeY, { stiffness: 220, damping: 18 });
+  const sx = useSpring(eyeX, { stiffness: 260, damping: 20 });
+  const sy = useSpring(eyeY, { stiffness: 260, damping: 20 });
   const tilt = useMotionValue(0);
   const sTilt = useSpring(tilt, { stiffness: 120, damping: 14 });
   const yaw = useMotionValue(0);
   const pitch = useMotionValue(0);
+  const hopY = useMotionValue(0);
+  const hopS = useMotionValue(1);
 
   useEffect(() => {
     const el = ref.current;
@@ -611,10 +719,25 @@ export function Mascot() {
     };
     const clearT = (...keys: string[]) => keys.forEach((k) => clearTimeout(timers[k]));
 
+    const memory = loadMemory();
+    const hour = new Date().getHours();
+    const night = hour >= 23 || hour < 5;
+    const mood = { v: 0, a: 0 };
+    let rest = "Neutral";
+    let trying = false; // an idle "try-on" face is showing
+    let energyNow: Energy = "mid";
+    let dirty = false;
+
     let current: string | null = null; // the expression currently forced, if any
+    let groggy = false; // the yawn after being woken up
     let inertia = 0;
     let velYaw = 0;
     let lastMove = Date.now();
+    let lastWake = 0;
+    let lastBlink = 0;
+    let lastFlinch = 0;
+    let hiddenAt = 0;
+    let hovering = false;
     let down: { x: number; y: number; interactive: boolean } | null = null;
     let dragging = false;
     let lastScrollY = window.scrollY;
@@ -632,17 +755,65 @@ export function Mascot() {
     let pitchAnim: { stop: () => void } | undefined;
     let grab: { id: number; sx: number; sy: number; lx: number; ly: number; moved: boolean; spun: number } | null =
       null;
+    const focus = { x: 0, y: 0 }; // where the eyes are pointed (before micro-saccades)
+    let center = { x: 0, y: 0 };
+    let prevDist = Infinity;
+    let prevT = performance.now();
 
-    // Show a named expression. ms = 0 keeps it until something clears it.
-    const show = (name: string, ms = 0, then?: () => void) => {
+    const measure = () => {
+      const r = el.getBoundingClientRect();
+      center = { x: r.left + r.width / 2, y: r.top + r.height / 2 };
+    };
+    measure();
+
+    // ── Feelings ─────────────────────────────────────────────────────────
+    const feel = (name: string) => {
+      const f = AFFECT[name];
+      if (!f) return;
+      mood.v = clamp(mood.v + f[0], -1, 1);
+      mood.a = clamp(mood.a + f[1], -1, 1);
+    };
+    const fond = (d: number) => {
+      memory.aff = clamp(memory.aff + d, 0, 1);
+      dirty = true;
+    };
+    const valence = () => mood.v + (memory.aff - 0.3) * 0.3; // fondness lifts his baseline
+
+    // ── Blinking & gaze ──────────────────────────────────────────────────
+    const doBlink = (twice = false) => {
+      if (reduce) return;
+      lastBlink = Date.now();
+      setBlink(true);
+      const hold = mood.a < -0.3 ? 240 : 110; // slow, heavy blinks when tired
+      setT(
+        "blinkOpen",
+        () => {
+          setBlink(false);
+          if (twice) setT("blink2", () => doBlink(false), 150);
+        },
+        hold
+      );
+    };
+    const gaze = (x: number, y: number) => {
+      const jumpDist = Math.hypot(x - focus.x, y - focus.y);
+      focus.x = x;
+      focus.y = y;
+      eyeX.set(x);
+      eyeY.set(y);
+      // People tend to blink on big gaze shifts.
+      if (jumpDist > 6 && Date.now() - lastBlink > 900 && Math.random() < 0.35) doBlink();
+    };
+
+    // Show a named expression. ms = 0 keeps it until something clears it. A weaker face can't
+    // replace a stronger one unless forced. Returns whether it was shown.
+    const show = (name: string, ms = 0, then?: () => void, force = false) => {
+      if (!force && current && current !== name && prio(current) > prio(name)) return false;
       clearT("show");
+      if (current !== name) feel(name);
       current = name;
       setOverride(name);
       const glance = BY_NAME[name]?.look;
-      if (glance) {
-        eyeX.set(glance[0]);
-        eyeY.set(glance[1]);
-      }
+      if (glance) gaze(glance[0], glance[1]);
       if (ms > 0) {
         timers.show = setTimeout(() => {
           current = null;
@@ -650,6 +821,7 @@ export function Mascot() {
           then?.();
         }, ms);
       }
+      return true;
     };
     // Clear the forced expression (only if it is one of `names`, when given).
     const clear = (...names: string[]) => {
@@ -658,12 +830,35 @@ export function Mascot() {
       current = null;
       setOverride(null);
     };
-    const bump = () => setJump((j) => j + 1);
+    const hop = () => {
+      if (reduce) return;
+      animate(hopY, [0, -18, 0, -7, 0], { duration: 0.65 });
+      animate(hopS, [1, 1.08, 0.92, 1.02, 1], { duration: 0.65 });
+    };
+    const sulk = () => {
+      pats = [];
+      show("Sulking", 2600);
+    };
 
+    const trySleep = () => {
+      if (!show("Sleepy")) setT("sleep", trySleep, 2000);
+    };
+    // Any activity: keeps him awake. Throttled; waking from sleep leaves him groggy for a moment.
     const wake = () => {
-      clear("Sleepy", "Yawning");
-      setT("yawn", () => current === null && show("Yawning", 2200), 6500);
-      setT("sleep", () => show("Sleepy"), 9000);
+      if (current === "Sleepy") {
+        clear();
+        groggy = true;
+        show("Yawning", 1300, () => (groggy = false));
+      } else if (current === "Yawning" && !groggy) {
+        clear();
+      }
+      const now = Date.now();
+      if (now - lastWake < 300) return;
+      lastWake = now;
+      const sleepy = night || mood.a < -0.3;
+      const wired = mood.a > 0.3 ? 4000 : 0;
+      setT("yawn", () => current === null && show("Yawning", 2200), (sleepy ? 4500 : 6500) + wired);
+      setT("sleep", trySleep, (sleepy ? 6500 : 9000) + wired);
     };
     const stopSpin = () => {
       cancelAnimationFrame(inertia);
@@ -677,32 +872,48 @@ export function Mascot() {
     };
     const scheduleReturn = () => setT("return", turnToFront, RETURN_AFTER_MS);
     const look = (clientX: number, clientY: number) => {
-      const r = el.getBoundingClientRect();
-      const dx = clientX - (r.left + r.width / 2);
-      const dy = clientY - (r.top + r.height / 2);
+      const dx = clientX - center.x;
+      const dy = clientY - center.y;
       const dist = Math.hypot(dx, dy) || 1;
       const strength = clamp(dist / 250, 0, 1);
-      eyeX.set((dx / dist) * EYE_RANGE * strength);
-      eyeY.set((dy / dist) * EYE_RANGE * strength);
+      gaze((dx / dist) * EYE_RANGE * strength, (dy / dist) * EYE_RANGE * strength);
       tilt.set(clamp(dx / 60, -12, 12));
     };
     const isInteractive = (t: EventTarget | null) =>
       t instanceof Element && !el.contains(t) && !!t.closest("a, button, [role='button'], input, textarea, select, summary");
 
-    // ── Patting: gets happier, then annoyed, then angry ──────────────────
+    // ── Patting: happier, then annoyed, then angry. Friends tolerate more. ──
     const onPat = () => {
       const now = Date.now();
+      // Making up: a gentle pat while he's sulking or sad wins him back.
+      if (current === "Sulking" || current === "Sad" || current === "Crying") {
+        pats = [now];
+        mood.v = clamp(mood.v + 0.35, -1, 1);
+        fond(0.02);
+        show("Shy", 1200, () => {
+          show("Happy", 1000);
+          hop();
+        }, true);
+        return;
+      }
       pats = [...pats.filter((t) => now - t < 6000), now];
       const n = pats.length;
-      if (n >= 10) show("Furious", 2600, () => show("Sulking", 2600));
-      else if (n >= 8) show("Angry", 2600, () => show("Sulking", 2600));
-      else if (n >= 6) show("Annoyed", 1600);
+      const tol = Math.round(memory.aff * 2);
+      if (n >= 10 + tol) {
+        show("Furious", 2600, sulk, true);
+        fond(-0.05);
+      } else if (n >= 8 + tol) {
+        show("Angry", 2600, sulk, true);
+        fond(-0.04);
+      } else if (n >= 6 + tol) show("Annoyed", 1600, undefined, true);
       else if (n >= 4) {
-        show("Love", 1500);
-        bump();
+        show("Love", 1500, undefined, true);
+        hop();
+        fond(0.03);
       } else {
-        show("Happy", 1100);
-        bump();
+        show("Happy", 1100, undefined, true);
+        hop();
+        fond(0.015);
       }
     };
 
@@ -715,7 +926,9 @@ export function Mascot() {
       el.setPointerCapture(e.pointerId);
       setGrabbing(true);
       wake();
-      show("Surprised");
+      // Grabbing him mid-tantrum only makes it worse.
+      if (prio(current) >= 8) show("Furious", 2000, sulk, true);
+      else show("Surprised");
     };
     const onGrabMove = (e: PointerEvent) => {
       if (!grab || e.pointerId !== grab.id) return;
@@ -741,6 +954,7 @@ export function Mascot() {
       wake();
 
       if (!g.moved) {
+        clear("Surprised");
         onPat();
         scheduleReturn();
         return;
@@ -754,8 +968,8 @@ export function Mascot() {
         if (Math.abs(velYaw) > 0.1) {
           inertia = requestAnimationFrame(step);
         } else {
-          if (spun > DIZZY_AFTER_DEG) show("Dizzy", 1600);
-          else clear();
+          if (spun > DIZZY_AFTER_DEG) show("Dizzy", 1600, undefined, true);
+          else clear("Surprised", "Dizzy");
           scheduleReturn();
         }
       };
@@ -764,12 +978,13 @@ export function Mascot() {
     const onFlip = () => {
       stopSpin();
       yawAnim = animate(yaw, yaw.get() + 360, { duration: 0.9, ease: [0.3, 1.4, 0.5, 1] });
-      show("Laughing", 1300);
+      show("Laughing", 1300, undefined, prio(current) < 8);
       scheduleReturn();
     };
 
     // ── Hovering him ─────────────────────────────────────────────────────
     const onEnter = () => {
+      hovering = true;
       if (grab) return;
       const now = Date.now();
       enters = [...enters.filter((t) => now - t < 3000), now];
@@ -779,10 +994,26 @@ export function Mascot() {
         return;
       }
       show("Curious");
-      setT("hover1", () => show("Shy"), 1800);
-      setT("hover2", () => show("Love"), 4200);
+      const fondness = memory.aff * 1500; // warms up to you faster the fonder he is
+      setT(
+        "hover1",
+        () => {
+          // Staying with him while he sulks softens him up.
+          const makeUp = current === "Sulking";
+          if (show("Shy", 0, undefined, makeUp) && makeUp) mood.v = clamp(mood.v + 0.25, -1, 1);
+        },
+        1800 - fondness * 0.4
+      );
+      setT(
+        "hover2",
+        () => {
+          if (show("Love")) fond(0.01);
+        },
+        4200 - fondness
+      );
     };
     const onHoverLeave = () => {
+      hovering = false;
       clearT("hover1", "hover2");
       clear("Curious", "Shy", "Love");
     };
@@ -792,13 +1023,31 @@ export function Mascot() {
       wake();
       lastMove = Date.now();
       clearT("away", "cry");
-      if (current === "Sad" || current === "Crying") show("Happy", 1200);
+      if (current === "Sad" || current === "Crying") {
+        // You came back!
+        show("Happy", 1200, undefined, true);
+        hop();
+      }
       if (grab) return;
       look(e.clientX, e.clientY);
+
+      // Flinch when the cursor lunges at him.
+      const t = performance.now();
+      const dist = Math.hypot(e.clientX - center.x, e.clientY - center.y);
+      const approach = (prevDist - dist) / Math.max(t - prevT, 1);
+      prevDist = dist;
+      prevT = t;
+      if (!hovering && dist < 150 && approach > 2.2 && lastMove - lastFlinch > 2500 && show("Surprised", 450)) {
+        lastFlinch = lastMove;
+        tilt.set(e.clientX > center.x ? -12 : 12);
+        doBlink();
+      }
+
       if (down && !dragging && Math.hypot(e.clientX - down.x, e.clientY - down.y) > DRAG_THRESHOLD) {
+        // Dragging on the page is usually selecting text: just watch, the selection handler reacts.
         dragging = true;
         clearT("press");
-        show("Dizzy");
+        clear("Surprised", "Determined");
       } else if (!down) {
         clear("Looking");
       }
@@ -831,17 +1080,17 @@ export function Mascot() {
       look(e.clientX, e.clientY);
       wake();
       if (interactive) return;
+      clear("Surprised", "Determined");
 
+      // Taps on the page never upset him; only touching him can.
+      if (wasDrag) return;
       const now = Date.now();
       clicks = [...clicks.filter((t) => now - t < 1500), now];
-      if (wasDrag) {
-        show("Dizzy", 900);
-      } else if (clicks.length >= 5) {
+      if (clicks.length >= 5) {
         clicks = [];
-        show("Dizzy", 1500);
-      } else {
-        show("Happy", 1100);
-        bump();
+        if (show("Excited", 1200)) hop();
+      } else if (show("Happy", 1100)) {
+        hop();
       }
     };
     const onContext = () => show("Suspicious", 1500);
@@ -861,9 +1110,8 @@ export function Mascot() {
       const bottom = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 8;
       const top = window.scrollY <= 2;
 
-      // Don't interrupt stronger moods (angry, sulking, ...); only scroll-related faces may be replaced.
-      const free = current === null || ["Looking", "Reading", "Surprised", "Dizzy", "Proud", "Happy"].includes(current);
-      if (!free) return;
+      // Strong moods (angry, sulking, sad...) ignore scrolling.
+      if (prio(current) > 3) return;
 
       if (bottom && !atBottom) {
         atBottom = true;
@@ -873,8 +1121,7 @@ export function Mascot() {
       if (!bottom) atBottom = false;
       if (top && maxScrolled > 600) {
         maxScrolled = 0;
-        show("Happy", 1300);
-        bump();
+        if (show("Happy", 1300)) hop();
         return;
       }
 
@@ -888,13 +1135,18 @@ export function Mascot() {
         setT("scrollBody", () => setScrollBody(undefined), 700);
         pitchAnim?.stop();
         pitchAnim = animate(pitch, dir * clamp(12 + speed * 12, 12, 35), { type: "spring", stiffness: 120, damping: 14 });
-        setT("scrollPitch", () => {
-          pitchAnim = animate(pitch, 0, { type: "spring", stiffness: 70, damping: 13 });
-        }, 500);
+        setT(
+          "scrollPitch",
+          () => {
+            pitchAnim = animate(pitch, 0, { type: "spring", stiffness: 70, damping: 13 });
+          },
+          500
+        );
       };
 
       // Eyes and head follow the direction, scaled by speed
-      eyeY.set(dir * EYE_RANGE * clamp(0.4 + speed, 0.4, 1));
+      focus.y = dir * EYE_RANGE * clamp(0.4 + speed, 0.4, 1);
+      eyeY.set(focus.y);
       tilt.set(dir * clamp(speed * 8, 0, 10));
 
       if (fastScrolls.length >= 6) {
@@ -904,22 +1156,30 @@ export function Mascot() {
       } else if (slowStreak >= 6) {
         // Slow and steady: skimming, eyes darting left and right
         skimSide = -skimSide;
-        eyeX.set(skimSide * EYE_RANGE * 0.8);
+        focus.x = skimSide * EYE_RANGE * 0.8;
+        eyeX.set(focus.x);
         nudge("skim");
         show("Reading", 600);
       } else {
+        focus.x = 0;
         eyeX.set(0);
         nudge(dir > 0 ? "scrollDown" : "scrollUp");
         show("Looking", 500);
       }
     };
     const onLeave = () => {
-      eyeX.set(0);
-      eyeY.set(0);
+      gaze(0, 0);
       tilt.set(0);
+      prevDist = Infinity;
       // Left alone: sad after a moment, crying after a while
       setT("away", () => show("Sad"), 2500);
-      setT("cry", () => show("Crying"), 9000);
+      setT(
+        "cry",
+        () => {
+          if (show("Crying")) fond(-0.01);
+        },
+        9000
+      );
     };
 
     // ── Keyboard ─────────────────────────────────────────────────────────
@@ -930,8 +1190,7 @@ export function Mascot() {
       keys = [...keys.filter((t) => now - t < 2000), now];
       if (keys.length >= 14) {
         keys = [];
-        show("Excited", 1500);
-        bump();
+        if (show("Excited", 1500)) hop();
         return;
       }
       const k = e.key;
@@ -943,21 +1202,13 @@ export function Mascot() {
       };
       if ((e.metaKey || e.ctrlKey) && k.toLowerCase() === "k") show("Thinking", 1600);
       else if (k === "Enter") {
-        show("Excited", 1200);
-        bump();
+        if (show("Excited", 1200)) hop();
       } else if (k === "Escape") show("Scared", 1100, () => show("Phew", 1200));
       else if (k === "Backspace" || k === "Delete") show("Nervous", 900);
       else if (k === "Tab") show("Confused", 1200);
-      else if (k in arrows) {
-        eyeX.set(arrows[k][0]);
-        eyeY.set(arrows[k][1]);
-      } else if (k.length === 1) {
-        if (e.getModifierState("CapsLock") && /[A-Z]/.test(k)) show("Angry", 800);
-        else {
-          show("Focused", 700);
-          eyeX.set(0);
-          eyeY.set(EYE_RANGE);
-        }
+      else if (k in arrows) gaze(arrows[k][0], arrows[k][1]);
+      else if (k.length === 1) {
+        if (show("Focused", 700)) gaze(0, EYE_RANGE);
       }
     };
 
@@ -978,34 +1229,79 @@ export function Mascot() {
 
     // ── Misc smarts ──────────────────────────────────────────────────────
     const onVisible = () => {
-      if (document.visibilityState === "visible") {
-        show("Happy", 1200);
-        bump();
-        wake();
+      if (document.visibilityState === "hidden") {
+        hiddenAt = Date.now();
+        saveMemory(memory);
+        return;
       }
+      wake();
+      // Long absence: overjoyed. Short: a happy hop.
+      const long = hiddenAt && Date.now() - hiddenAt > 60_000;
+      if (show(long ? "Excited" : "Happy", 1200)) hop();
     };
-    const themeObserver = new MutationObserver(() => show("Surprised", 700));
+    const themeObserver = new MutationObserver(() => {
+      doBlink();
+      show("Surprised", 700);
+    });
     themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+
+    // Greeting depends on how well he knows you.
+    const away = memory.last ? Date.now() - memory.last : 0;
+    memory.visits += 1;
+    memory.last = Date.now();
+    dirty = true;
+    const cheer = () => {
+      if (show("Happy", 1000)) hop();
+    };
     setT(
       "greet",
       () => {
-        show("Excited", 1400);
-        bump();
+        if (memory.visits === 1) show("Curious", 1100, () => show("Shy", 1200, cheer));
+        else if (night) show("Yawning", 1500, cheer);
+        else if (show(memory.aff > 0.45 && away > 86_400_000 ? "Love" : "Excited", 1500)) hop(); // missed you
       },
       700
     );
-    // Looks around and tries on faces when nothing is happening
+
+    // Mood drifts back to calm; resting face, breathing and memory follow.
+    const tick = setInterval(() => {
+      mood.v *= 0.95;
+      mood.a *= 0.9;
+      const nextRest = restFace(valence(), mood.a);
+      if (nextRest !== rest) {
+        rest = nextRest;
+        if (!trying) setIdleName(rest);
+      }
+      const e = current === "Sleepy" ? "low" : energyOf(mood.a);
+      if (e !== energyNow) {
+        energyNow = e;
+        setEnergy(e);
+      }
+      if (dirty) {
+        dirty = false;
+        saveMemory(memory);
+      }
+    }, 1200);
+
+    // Looks around and tries on faces that fit his mood when nothing is happening.
     const scheduleLook = () => {
       setT(
         "look",
         () => {
           if (!grab && !down && current === null && Date.now() - lastMove > 3000) {
-            eyeX.set((Math.random() - 0.5) * 2 * EYE_RANGE);
-            eyeY.set((Math.random() - 0.5) * EYE_RANGE);
+            gaze((Math.random() - 0.5) * 2 * EYE_RANGE, (Math.random() - 0.5) * EYE_RANGE);
             tilt.set((Math.random() - 0.5) * 10);
             if (Math.random() < 0.6) {
-              setIdleName(IDLE_POOL[Math.floor(Math.random() * IDLE_POOL.length)]);
-              setT("face", () => setIdleName("Neutral"), 2200);
+              trying = true;
+              setIdleName(pickIdle(valence(), mood.a));
+              setT(
+                "face",
+                () => {
+                  trying = false;
+                  setIdleName(rest);
+                },
+                1600 + Math.random() * 1400
+              );
             }
           }
           scheduleLook();
@@ -1013,21 +1309,40 @@ export function Mascot() {
         3500 + Math.random() * 3500
       );
     };
+    // Natural blinking: irregular, sometimes doubled, faster when nervous, slower when tired.
     const scheduleBlink = () => {
+      const nervous = current !== null && ["Scared", "Nervous", "Suspicious", "Confused", "Furious"].includes(current);
+      const base = nervous ? 900 : mood.a < -0.3 ? 4200 : 2600;
       setT(
         "blink",
         () => {
-          setBlink(true);
-          setTimeout(() => setBlink(false), 140);
+          if (current !== "Sleepy") doBlink(Math.random() < 0.18);
           scheduleBlink();
         },
-        2500 + Math.random() * 3000
+        base + Math.random() * base * 1.1
+      );
+    };
+    // Tiny eye movements so he never looks frozen, even when you hold still.
+    const scheduleSaccade = () => {
+      setT(
+        "saccade",
+        () => {
+          if (!grab && current !== "Sleepy" && Date.now() - lastMove > 1200) {
+            eyeX.set(focus.x + (Math.random() - 0.5) * 1.6);
+            eyeY.set(focus.y + (Math.random() - 0.5) * 1.2);
+          }
+          scheduleSaccade();
+        },
+        500 + Math.random() * 1300
       );
     };
     if (!reduce) {
       scheduleBlink();
       scheduleLook();
+      scheduleSaccade();
     }
+
+    const onPageHide = () => saveMemory(memory);
 
     el.addEventListener("pointerdown", onGrabDown);
     el.addEventListener("pointermove", onGrabMove);
@@ -1044,6 +1359,8 @@ export function Mascot() {
     window.addEventListener("contextmenu", onContext);
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("keydown", onKey);
+    window.addEventListener("resize", measure, { passive: true });
+    window.addEventListener("pagehide", onPageHide);
     document.documentElement.addEventListener("pointerleave", onLeave);
     document.addEventListener("selectionchange", onSelection);
     document.addEventListener("visibilitychange", onVisible);
@@ -1052,7 +1369,9 @@ export function Mascot() {
     return () => {
       stopSpin();
       themeObserver.disconnect();
+      clearInterval(tick);
       Object.values(timers).forEach((t) => clearTimeout(t));
+      saveMemory(memory);
       el.removeEventListener("pointerdown", onGrabDown);
       el.removeEventListener("pointermove", onGrabMove);
       el.removeEventListener("pointerup", onGrabUp);
@@ -1068,11 +1387,13 @@ export function Mascot() {
       window.removeEventListener("contextmenu", onContext);
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("keydown", onKey);
+      window.removeEventListener("resize", measure);
+      window.removeEventListener("pagehide", onPageHide);
       document.documentElement.removeEventListener("pointerleave", onLeave);
       document.removeEventListener("selectionchange", onSelection);
       document.removeEventListener("visibilitychange", onVisible);
     };
-  }, [eyeX, eyeY, tilt, yaw, pitch]);
+  }, [eyeX, eyeY, tilt, yaw, pitch, hopY, hopS]);
 
   const expr = BY_NAME[override ?? idleName] ?? BY_NAME.Neutral;
 
@@ -1080,7 +1401,7 @@ export function Mascot() {
     <div
       ref={ref}
       role="img"
-      aria-label="Mascot. Pat him, drag to spin him, double-click to flip him."
+      aria-label={`Mascot, feeling ${expr.name.toLowerCase()}. Pat him, drag to spin him, double-click to flip him.`}
       className={`fixed right-3 bottom-3 z-40 size-20 touch-none select-none sm:right-5 sm:bottom-5 sm:size-24 print:hidden ${
         grabbing ? "cursor-grabbing" : "cursor-grab"
       }`}
@@ -1088,12 +1409,14 @@ export function Mascot() {
       <MascotFigure
         expr={expr}
         closed={blink}
-        jump={jump}
         sx={sx}
         sy={sy}
         sTilt={sTilt}
         yaw={yaw}
         pitch={pitch}
+        hopY={hopY}
+        hopS={hopS}
+        energy={energy}
         bodyOverride={scrollBody}
       />
     </div>
@@ -1104,12 +1427,14 @@ export function Mascot() {
 type FigureProps = {
   expr: Expression;
   closed: boolean;
-  jump: number;
   sx: MotionValue<number>;
   sy: MotionValue<number>;
   sTilt: MotionValue<number>;
   yaw: MotionValue<number>;
   pitch: MotionValue<number>;
+  hopY: MotionValue<number>;
+  hopS: MotionValue<number>;
+  energy?: Energy;
   still?: boolean;
   bodyOverride?: Body;
 };
@@ -1117,7 +1442,6 @@ type FigureProps = {
 /** One expression feature, projected onto the sphere every frame. */
 function Feat({
   f,
-  ink,
   yaw,
   pitch,
   sx,
@@ -1125,7 +1449,6 @@ function Feat({
   blink,
 }: {
   f: Feature;
-  ink: string;
   yaw: MotionValue<number>;
   pitch: MotionValue<number>;
   sx: MotionValue<number>;
@@ -1141,13 +1464,11 @@ function Feat({
     const a = faceAngles(v);
     return clamp(project(f.cLon, f.cLat, a.yaw, a.pitch).z * 5, 0, 1) * f.opacity;
   });
-  const color = f.color ?? ink;
+  const color = f.color ?? INK;
   return (
     <motion.path
       d={d}
-      style={{ opacity }}
-      fill={f.closed ? color : "none"}
-      stroke={f.closed ? "none" : color}
+      style={{ opacity, fill: f.closed ? color : "none", stroke: f.closed ? "none" : color }}
       strokeWidth={f.stroke}
       strokeLinecap="round"
       strokeLinejoin="round"
@@ -1159,7 +1480,6 @@ function Feat({
 function Mouth({
   kind,
   t,
-  ink,
   yaw,
   pitch,
   sx,
@@ -1167,7 +1487,6 @@ function Mouth({
 }: {
   kind: MouthKind;
   t: MotionValue<number>;
-  ink: string;
   yaw: MotionValue<number>;
   pitch: MotionValue<number>;
   sx: MotionValue<number>;
@@ -1187,9 +1506,7 @@ function Mouth({
   return (
     <motion.path
       d={d}
-      style={{ opacity }}
-      fill={filled ? ink : "none"}
-      stroke={filled ? "none" : ink}
+      style={{ opacity, fill: filled ? INK : "none", stroke: filled ? "none" : INK }}
       strokeWidth={filled ? 0 : mouthGeom(kind, 0).stroke}
       strokeLinecap="round"
       strokeLinejoin="round"
@@ -1200,7 +1517,10 @@ function Mouth({
 const HEART = "M0 3C-6 -2 -4 -6 0 -3C4 -6 6 -2 0 3Z";
 const SPARK = "M0 -5L1.2 -1.2L5 0L1.2 1.2L0 5L-1.2 1.2L-5 0L-1.2 -1.2Z";
 const DROP = "M0 -4Q3.5 1 0 3.5Q-3.5 1 0 -4Z";
+const VEIN = "M70 20q5 2 3 7M80 18q-5 3-3 8M72 30q4-3 8 1M82 27q-4-3-8 1";
 const box = { transformBox: "fill-box", transformOrigin: "center" } as const;
+// Effects use the page's foreground with a thin background halo, so they read on the body and off it.
+const ink = { fill: FX, stroke: HALO, strokeWidth: 0.9, paintOrder: "stroke" } as const;
 
 /** Little flat effects around the head: tears, hearts, sparkles, "?", anger veins, steam, z's. */
 function FxLayer({ kinds, yaw }: { kinds: Fx[]; yaw: MotionValue<number> }) {
@@ -1217,11 +1537,10 @@ function FxLayer({ kinds, yaw }: { kinds: Fx[]; yaw: MotionValue<number> }) {
           <g key={`h${x}`} transform={`translate(${x} ${y})`}>
             <motion.path
               d={HEART}
-              fill="#e0457b"
               initial={{ opacity: 0 }}
               animate={{ y: [0, -14], opacity: [0, 1, 0], scale: [0.6, 1.2] }}
               transition={loop(1.6, delay)}
-              style={box}
+              style={{ ...box, ...ink }}
             />
           </g>
         ))}
@@ -1235,11 +1554,10 @@ function FxLayer({ kinds, yaw }: { kinds: Fx[]; yaw: MotionValue<number> }) {
           <g key={`s${x}`} transform={`translate(${x} ${y})`}>
             <motion.path
               d={SPARK}
-              fill="#f7c331"
               initial={{ scale: 0 }}
               animate={{ scale: [0, 1.1, 0], rotate: [0, 45] }}
               transition={{ duration: 1.2, repeat: Infinity, delay }}
-              style={box}
+              style={{ ...box, ...ink }}
             />
           </g>
         ))}
@@ -1251,10 +1569,10 @@ function FxLayer({ kinds, yaw }: { kinds: Fx[]; yaw: MotionValue<number> }) {
           <g key={`t${x}`} transform={`translate(${x} ${y})`}>
             <motion.path
               d={DROP}
-              fill="#6fb8ff"
               initial={{ opacity: 0 }}
               animate={{ y: [0, 20], opacity: [1, 0] }}
               transition={loop(1.2, delay)}
+              style={ink}
             />
           </g>
         ))}
@@ -1262,10 +1580,9 @@ function FxLayer({ kinds, yaw }: { kinds: Fx[]; yaw: MotionValue<number> }) {
         <g transform="translate(86 30)">
           <motion.path
             d={DROP}
-            fill="#8fd3ff"
             animate={{ y: [0, 5, 0], scale: [1, 1.1, 1] }}
             transition={{ duration: 1.2, repeat: Infinity }}
-            style={box}
+            style={{ ...box, ...ink }}
           />
         </g>
       )}
@@ -1275,25 +1592,19 @@ function FxLayer({ kinds, yaw }: { kinds: Fx[]; yaw: MotionValue<number> }) {
           y="26"
           fontSize="20"
           fontWeight="700"
-          className="fill-foreground font-mono"
+          className="font-mono"
           animate={{ rotate: [-10, 10, -10] }}
           transition={{ duration: 1.4, repeat: Infinity }}
-          style={box}
+          style={{ ...box, ...ink, strokeWidth: 2 }}
         >
           ?
         </motion.text>
       )}
       {kinds.includes("vein") && (
-        <motion.path
-          d="M70 20q5 2 3 7M80 18q-5 3-3 8M72 30q4-3 8 1M82 27q-4-3-8 1"
-          stroke="#e0453a"
-          strokeWidth="2.2"
-          strokeLinecap="round"
-          fill="none"
-          animate={{ scale: [1, 1.25, 1] }}
-          transition={{ duration: 0.5, repeat: Infinity }}
-          style={box}
-        />
+        <motion.g animate={{ scale: [1, 1.25, 1] }} transition={{ duration: 0.5, repeat: Infinity }} style={box}>
+          <path d={VEIN} strokeWidth="4" strokeLinecap="round" fill="none" style={{ stroke: HALO }} />
+          <path d={VEIN} strokeWidth="2.2" strokeLinecap="round" fill="none" style={{ stroke: FX }} />
+        </motion.g>
       )}
       {kinds.includes("steam") &&
         [
@@ -1303,33 +1614,48 @@ function FxLayer({ kinds, yaw }: { kinds: Fx[]; yaw: MotionValue<number> }) {
           <g key={`st${x}`} transform={`translate(${x} ${y})`}>
             <motion.circle
               r="4"
-              fill="#ffffff"
               initial={{ opacity: 0 }}
-              animate={{ y: [0, -14], opacity: [0.8, 0], scale: [0.7, 1.6] }}
+              animate={{ y: [0, -14], opacity: [0.5, 0], scale: [0.7, 1.6] }}
               transition={loop(1, delay)}
-              style={box}
+              style={{ ...box, fill: FX }}
             />
           </g>
         ))}
-      {kinds.includes("zzz") && (
-        <motion.text
-          x="80"
-          y="24"
-          fontSize="14"
-          fontWeight="700"
-          className="fill-muted-foreground font-mono"
-          animate={{ y: [24, 6], opacity: [0, 1, 0] }}
-          transition={{ duration: 2.2, repeat: Infinity }}
-        >
-          z
-        </motion.text>
-      )}
+      {kinds.includes("zzz") &&
+        [0, 0.9].map((delay) => (
+          <motion.text
+            key={delay}
+            x="80"
+            y="24"
+            fontSize={delay ? 10 : 14}
+            fontWeight="700"
+            className="fill-muted-foreground font-mono"
+            initial={{ opacity: 0 }}
+            animate={{ y: [24, 4], x: [80, 86], opacity: [0, 1, 0] }}
+            transition={{ duration: 2.4, repeat: Infinity, delay }}
+          >
+            z
+          </motion.text>
+        ))}
     </motion.g>
   );
 }
 
 /** Pure drawing of the blob for an expression and rotation. Shared by the live mascot and the gallery. */
-function MascotFigure({ expr, closed, jump, sx, sy, sTilt, yaw, pitch, still, bodyOverride }: FigureProps) {
+function MascotFigure({
+  expr,
+  closed,
+  sx,
+  sy,
+  sTilt,
+  yaw,
+  pitch,
+  hopY,
+  hopS,
+  energy = "mid",
+  still,
+  bodyOverride,
+}: FigureProps) {
   const uid = useId().replace(/:/g, "");
   const gradId = `mascot-${uid}`;
   const clipId = `mascot-clip-${uid}`;
@@ -1337,19 +1663,45 @@ function MascotFigure({ expr, closed, jump, sx, sy, sTilt, yaw, pitch, still, bo
   const bodyShiftX = useTransform(sx, (v) => v * 0.6);
   const bodyShiftY = useTransform(sy, (v) => v * 0.5);
   const squash = useTransform(sx, (v) => 1 - Math.abs(v) * 0.012);
+  // Shadow shrinks and fades while he's in the air.
+  const shadowScale = useTransform(hopY, (y) => 1 + y / 50);
+  const shadowOpacity = useTransform(hopY, (y) => 0.14 + y / 250);
 
+  // Faces change behind a quick blink, so swaps read as a change of mind instead of a hard cut.
   const blinkTarget = useMotionValue(1);
   const blink = useSpring(blinkTarget, { stiffness: 700, damping: 45 });
+  const closedRef = useRef(closed);
   useEffect(() => {
-    blinkTarget.set(closed ? 0.08 : 1);
+    closedRef.current = closed;
+    blinkTarget.set(closed ? 0.06 : 1);
   }, [closed, blinkTarget]);
+
+  const [shownState, setShown] = useState(expr);
+  const shown = still ? expr : shownState;
+  const lastSwap = useRef(0);
+  useEffect(() => {
+    if (still || expr === shownState) return;
+    const now = performance.now();
+    const quick = now - lastSwap.current < 450 || window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    lastSwap.current = now;
+    const open = () => blinkTarget.set(closedRef.current ? 0.06 : 1);
+    if (!quick) blinkTarget.set(0.06);
+    const t = setTimeout(() => {
+      setShown(expr);
+      open();
+    }, quick ? 0 : 75);
+    return () => {
+      clearTimeout(t);
+      open();
+    };
+  }, [expr, shownState, still, blinkTarget]);
 
   // Mouth animation phase: loops while the expression has a mouth.
   const mouthT = useMotionValue(0.5);
   useEffect(() => {
-    const kind = expr.mouth;
+    const kind = shown.mouth;
     if (!kind) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    if (still || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       mouthT.set(0.5);
       return;
     }
@@ -1361,23 +1713,21 @@ function MascotFigure({ expr, closed, jump, sx, sy, sTilt, yaw, pitch, still, bo
       ease: wavy ? "linear" : "easeInOut",
     });
     return () => controls.stop();
-  }, [expr.mouth, mouthT]);
-
-  const [c0, c1, c2] = TINTS[expr.tint];
+  }, [shown.mouth, mouthT, still]);
 
   return (
     <motion.svg
       viewBox="0 0 100 100"
-      className="size-full overflow-visible text-foreground"
+      className="mascot size-full overflow-visible text-foreground"
+      data-mood={shown.tint}
       style={{ rotate: sTilt }}
-      key={jump}
-      animate={still ? undefined : bodyAnim(bodyOverride ?? expr.body)}
+      animate={still ? undefined : BODY[bodyOverride ?? shown.body ?? "idle"]}
     >
       <defs>
         <radialGradient id={gradId} cx="35%" cy="28%" r="80%">
-          <stop offset="0%" stopColor={c0} />
-          <stop offset="55%" stopColor={c1} />
-          <stop offset="100%" stopColor={c2} />
+          <stop offset="0%" style={{ stopColor: "var(--m-0)" }} />
+          <stop offset="55%" style={{ stopColor: "var(--m-1)" }} />
+          <stop offset="100%" style={{ stopColor: "var(--m-2)" }} />
         </radialGradient>
         <clipPath id={clipId}>
           <circle cx={CX} cy={CY} r={R} />
@@ -1385,26 +1735,47 @@ function MascotFigure({ expr, closed, jump, sx, sy, sTilt, yaw, pitch, still, bo
       </defs>
 
       {/* ground shadow */}
-      <ellipse cx={CX} cy="93" rx="30" ry="4" fill="currentColor" opacity="0.12" />
+      <motion.ellipse
+        cx={CX}
+        cy="93"
+        rx="30"
+        ry="4"
+        fill="currentColor"
+        style={{ scaleX: shadowScale, opacity: shadowOpacity, ...box }}
+      />
 
-      <motion.g style={{ x: bodyShiftX, y: bodyShiftY, scaleX: squash, ...box }}>
-        {/* main body */}
-        <circle cx={CX} cy={CY} r={R} fill={`url(#${gradId})`} />
-        {/* soft highlight (light source stays fixed) */}
-        <ellipse cx="36" cy="30" rx="13" ry="7" fill="#fff" opacity="0.35" transform="rotate(-25 36 30)" />
+      <motion.g style={{ y: hopY, scaleY: hopS, transformBox: "fill-box", transformOrigin: "50% 100%" }}>
+        <g
+          className={still ? undefined : "mascot-breathe"}
+          style={still ? undefined : { animationDuration: BREATH[energy] }}
+        >
+          <motion.g style={{ x: bodyShiftX, y: bodyShiftY, scaleX: squash, ...box }}>
+            {/* main body */}
+            <circle cx={CX} cy={CY} r={R} fill={`url(#${gradId})`} />
+            {/* soft highlight (light source stays fixed) */}
+            <ellipse
+              cx="36"
+              cy="30"
+              rx="13"
+              ry="7"
+              transform="rotate(-25 36 30)"
+              style={{ fill: "var(--m-hi)", opacity: "var(--m-hi-o)" }}
+            />
 
-        {/* face, wrapped onto the sphere */}
-        <g clipPath={`url(#${clipId})`}>
-          {expr.features.map((f, i) => (
-            <Feat key={`${expr.name}-${i}`} f={f} ink={expr.ink} yaw={yaw} pitch={pitch} sx={sx} sy={sy} blink={blink} />
-          ))}
-          {expr.mouth && (
-            <Mouth key={expr.name} kind={expr.mouth} t={mouthT} ink={expr.ink} yaw={yaw} pitch={pitch} sx={sx} sy={sy} />
-          )}
+            {/* face, wrapped onto the sphere */}
+            <g clipPath={`url(#${clipId})`}>
+              {shown.features.map((f, i) => (
+                <Feat key={`${shown.name}-${i}`} f={f} yaw={yaw} pitch={pitch} sx={sx} sy={sy} blink={blink} />
+              ))}
+              {shown.mouth && (
+                <Mouth key={shown.name} kind={shown.mouth} t={mouthT} yaw={yaw} pitch={pitch} sx={sx} sy={sy} />
+              )}
+            </g>
+          </motion.g>
         </g>
       </motion.g>
 
-      {expr.fx && <FxLayer key={expr.name} kinds={expr.fx} yaw={yaw} />}
+      {shown.fx && <FxLayer key={shown.name} kinds={shown.fx} yaw={yaw} />}
     </motion.svg>
   );
 }
@@ -1414,17 +1785,19 @@ const ROTATIONS = [0, 60, 120, 180, 240, 300];
 
 function Preview({ name, yawDeg = 0 }: { name: string; yawDeg?: number }) {
   const zero = useMotionValue(0);
+  const one = useMotionValue(1);
   const yaw = useMotionValue(yawDeg);
   return (
     <MascotFigure
       expr={BY_NAME[name]}
       closed={false}
-      jump={0}
       sx={zero}
       sy={zero}
       sTilt={zero}
       yaw={yaw}
       pitch={zero}
+      hopY={zero}
+      hopS={one}
       still
     />
   );

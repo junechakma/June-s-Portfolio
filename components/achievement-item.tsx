@@ -21,7 +21,14 @@ function renderText(text: string) {
   });
 }
 
-export function AchievementItem({ achievement }: { achievement: Achievement }) {
+export function AchievementItem({
+  achievement,
+  icon,
+}: {
+  achievement: Achievement;
+  icon?: React.ReactNode;
+}) {
+  const internal = achievement.link?.startsWith("/");
   const [open, setOpen] = useState(false);
 
   return (
@@ -41,7 +48,7 @@ export function AchievementItem({ achievement }: { achievement: Achievement }) {
               "group-hover/collapsible:ring-offset-accent transition-colors"
             )}
           >
-            <TrophyIcon className="size-3.5" />
+            {icon ?? <TrophyIcon className="size-3.5" />}
           </div>
         </div>
 
@@ -73,12 +80,12 @@ export function AchievementItem({ achievement }: { achievement: Achievement }) {
               {achievement.link && (
                 <a
                   href={achievement.link}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  target={internal ? undefined : "_blank"}
+                  rel={internal ? undefined : "noopener noreferrer"}
                   className="inline-flex items-center gap-1.5 text-xs font-medium text-foreground underline underline-offset-4"
                 >
                   {achievement.linkLabel ?? achievement.link}
-                  <ExternalLinkIcon className="size-3" />
+                  {!internal && <ExternalLinkIcon className="size-3" />}
                 </a>
               )}
             </div>

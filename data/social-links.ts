@@ -20,6 +20,12 @@ export const SOCIAL_LINKS: SocialLink[] = [
     href: "https://www.linkedin.com/in/june-chakma-dev/",
   },
   {
+    icon: "orcid",
+    label: "ORCID",
+    sub: "0009-0003-9466-478X",
+    href: "https://orcid.org/0009-0003-9466-478X",
+  },
+  {
     icon: "instagram",
     label: "Instagram",
     sub: "@june_chakma",
@@ -30,7 +36,7 @@ export const SOCIAL_LINKS: SocialLink[] = [
     label: "X (Twitter)",
     sub: "@junechakma",
     href: "https://x.com/junechakma",
-    iconSize: "size-5",
+    iconSize: "size-4",
   },
   {
     icon: "upwork",

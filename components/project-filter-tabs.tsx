@@ -2,9 +2,9 @@
 
 import { useRouter, useSearchParams, usePathname } from "next/navigation";
 
-type Props = { total: number; apps: number; websites: number };
+type Props = { total: number; apps: number; websites: number; agentic: number };
 
-export function ProjectFilterTabs({ total, apps, websites }: Props) {
+export function ProjectFilterTabs({ total, apps, websites, agentic }: Props) {
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
@@ -14,6 +14,7 @@ export function ProjectFilterTabs({ total, apps, websites }: Props) {
     { label: "All", value: "all", count: total },
     { label: "Apps", value: "app", count: apps },
     { label: "Websites", value: "website", count: websites },
+    { label: "Agentic & Automation", value: "agentic", count: agentic },
   ];
 
   function setFilter(value: string) {
@@ -27,7 +28,7 @@ export function ProjectFilterTabs({ total, apps, websites }: Props) {
   }
 
   return (
-    <div className="flex gap-1 px-4 py-3 screen-line-after">
+    <div className="flex flex-wrap gap-1 px-4 py-3 screen-line-after">
       {tabs.map((tab) => (
         <button
           key={tab.value}

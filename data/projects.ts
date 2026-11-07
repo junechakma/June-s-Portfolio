@@ -2,11 +2,12 @@ export type Project = {
   slug: string;
   name: string;
   desc: string;
-  category: "app" | "website";
+  category: "app" | "website" | "agentic";
   href?: string;
   appStore?: string;
   playStore?: string;
   comingSoon?: boolean;
+  ongoing?: boolean;
   github?: string;
   images?: string[];
   date?: string;
@@ -145,6 +146,665 @@ Full-Stack Engineer — built the entire mobile app and backend infrastructure a
 - **Claude** — AI-assisted development`,
   },
   {
+    slug: "ai-video-pipeline",
+    name: "AI YouTube Video Pipeline",
+    desc: "Topic to upload — automated animated explainer channels",
+    category: "agentic",
+    date: "2026-10-03",
+    ongoing: true,
+    featured: true,
+    images: [
+      "/project/ai-video-pipeline/01-8bit-physics-banner.jpg",
+      "/project/ai-video-pipeline/02-wave-particle-duality.jpg",
+      "/project/ai-video-pipeline/03-quantum-entanglement.jpg",
+      "/project/ai-video-pipeline/04-where-are-the-aliens.jpg",
+      "/project/ai-video-pipeline/06-antiquink-banner.jpg",
+      "/project/ai-video-pipeline/07-moai-walk.jpg",
+    ],
+    tags: ["Claude Code", "Gemini TTS", "Three.js", "Playwright", "FFmpeg", "YouTube API"],
+    content: `An AI-driven pipeline that takes a video from topic to YouTube upload. Claude Code writes the story and the animation code, Gemini voices it, and the frames are rendered from code — no editing timeline, no stock footage. It currently runs two channels.
+
+## Channels
+
+- **8bit-physics** — retro pixel-art physics explainers (16:9 long-form and Shorts). Pip, a nerdy orange ball, walks into quantum tunneling, entanglement, black holes and time paradoxes.
+- **Antiquink** — 3D toon-and-ink Shorts (9:16) about ancient science and lost empires, shot as one continuous three.js camera ride.
+
+## Pipeline
+
+1. **Story** — script built from a storytelling formula: question first, one idea per line, everyday metaphors, scale surprises, deadpan jokes, honest fact check.
+2. **Scenes** — what is on screen for every voice-over line.
+3. **Voice** — Gemini TTS takes per line, with API-key rotation on rate limits.
+4. **Timing** — faster-whisper word timestamps become the clock every animation is synced to.
+5. **Animation** — procedural canvas / three.js scenes, synthesized chiptune score and game SFX.
+6. **Render** — headless Chromium via Playwright, frame by frame, muxed with FFmpeg to -14 LUFS.
+7. **Review** — automated still-frame and measured checks before export.
+8. **Upload** — YouTube Data API script with titles, descriptions and defaults (private first).
+
+## Built With
+
+- **Claude Code** — story, scene and animation authoring via custom skills
+- **Gemini TTS** — narration
+- **faster-whisper** — word-level alignment
+- **Three.js & Canvas** — procedural 2D pixel-art and 3D comic-ink rendering
+- **Playwright + FFmpeg** — deterministic rendering and audio mix
+- **YouTube Data API** — automated uploads`,
+  },
+  {
+    slug: "ai-dubbing-pipeline",
+    name: "AI Dubbing Pipeline",
+    desc: "Automated Hindi & English dubbing for micro-dramas",
+    category: "agentic",
+    date: "2026-08-28",
+    tags: ["Python", "Gemini", "Demucs", "FFmpeg", "TTS"],
+    content: `An automated dubbing pipeline that turns Chinese micro-drama episodes into Hindi and English dubbed videos. One command takes an episode from source video to a finished, remuxed dub.
+
+## How It Works
+
+1. **Extract & separate** — FFmpeg pulls the audio and Demucs splits dialogue from the music and effects bed.
+2. **Analyze** — one Gemini call returns speakers, gender, character roles, transcript and both translations — replacing a separate WhisperX + pyannote stack.
+3. **Measured timing** — dialogue spans detected from the audio itself, because model-reported timestamps drift after a minute.
+4. **Voice** — Gemini TTS generates one clip per line, matched to the speaker.
+5. **Fit** — each clip squeezed into its original time slot.
+6. **Mix** — new dialogue laid over the original music & effects bed and muxed back into the video.
+7. **Finish** — branded outro and final export.
+
+## Highlights
+
+- Every stage is independently runnable and idempotent — failed runs resume instead of restarting.
+- Batch mode: all episodes, both languages, in one run.
+- Small local web UI to drive and monitor the pipeline.
+
+## Built With
+
+- **Python** — pipeline stages
+- **Gemini** — audio analysis, translation and TTS
+- **Demucs** — source separation
+- **FFmpeg** — audio extraction, mixing and muxing`,
+  },
+  {
+    slug: "meetgone",
+    name: "MeetGone",
+    desc: "University meeting management — agendas to action items",
+    category: "website",
+    href: "https://meetgone.com/",
+    date: "2026-10-08",
+    ongoing: true,
+    tags: ["React", "FastAPI", "PostgreSQL", "TanStack", "Resend"],
+    content: `MeetGone is a meeting management system for universities. It calls, runs and follows up formal meetings — administrative (UMC, SMC, Syndicate) and academic (ACM, faculty meetings) — from the first agenda to the last completed action item.
+
+## My Role
+
+Full Stack Engineer — scoped, designed and built the system end-to-end: React web app, FastAPI service and Postgres schema.
+
+## Features
+
+- Call a meeting with agenda and automatic email notice to members.
+- Attendance capture during the meeting.
+- Proceedings prepared by the secretary: discussions and decisions per agenda item.
+- Minutes checked and approved by the chair.
+- Action items tracked until completed, carried forward to the next meeting.
+- Multi-institution onboarding: institutions apply, the platform admin approves.
+- Staff import from CSV, academic and administrative roles and units, removable demo data.
+
+## Built With
+
+- **React + Vite** — web app with TanStack Router & Query and shadcn/ui
+- **FastAPI** — REST API
+- **PostgreSQL** — relational data storage
+- **Resend** — transactional email`,
+  },
+  {
+    slug: "project-n",
+    name: "Project N",
+    desc: "Student project & assignment tracking for universities",
+    category: "website",
+    date: "2026-10-04",
+    ongoing: true,
+    tags: ["React", "TanStack", "FastAPI", "Neon Postgres"],
+    content: `Project N is a web platform for supervising student projects. Every project shows its current phase, next deadline and latest submission — supervisors run projects, students submit work, and Deans and Heads monitor everything.
+
+## My Role
+
+Full Stack Engineer — building the dashboard, landing page and backend.
+
+## Features
+
+- Phase-locked project timeline with versioned submissions.
+- Review and approval queue with approval rights and Dean overrides.
+- Multiple supervisors per project, group leaders and supervisor succession.
+- Activity log, calendar and reports.
+- Two workspace types: Institution and Supervision.
+- Role-aware navigation for Student, Supervisor, Head, Dean and Admin.
+- Light/dark mode, responsive, accessible, RTL support.
+
+## Built With
+
+- **React 19 + Vite** — dashboard with shadcn/ui, TanStack Router, Query and Table
+- **FastAPI** — backend API
+- **Neon Postgres** — serverless database`,
+  },
+  {
+    slug: "ai-testing-toolkit",
+    name: "AI Testing Toolkit",
+    desc: "AI-driven software testing with a live product map",
+    category: "agentic",
+    date: "2026-10-28",
+    ongoing: true,
+    tags: ["Playwright", "MCP", "Python", "React", "AI Agent"],
+    content: `AI Testing Toolkit explores software testing at the edge of AI. An AI agent drives real browser tests against any web product, and a live dashboard shows exactly what happened in the product as the tests run.
+
+## My Role
+
+Engineer & researcher — designed the architecture and built the MCP server, event hub and dashboards.
+
+## Features
+
+- MCP server that lets an AI agent plan and run Playwright tests.
+- Product Map: every page the tests touch becomes a screenshot node, every click an edge.
+- Failures shown on the exact screen where they happened.
+- Human approval gates and oracle-first test design.
+- Event hub with replayable run logs — no fake feeds, only real Playwright steps.
+- Test Viewer with canvas, report and test-detail views.
+
+## Built With
+
+- **Playwright** — browser automation
+- **Model Context Protocol (MCP)** — agent tool interface
+- **Python** — server and event hub
+- **React + Vite** — live dashboard`,
+  },
+  {
+    slug: "automatic-invoice-processor",
+    name: "Automatic Invoice Processor",
+    desc: "AI invoice pipeline & project post-calculation",
+    category: "agentic",
+    date: "2026-10-13",
+    ongoing: true,
+    tags: ["React", "FastAPI", "Supabase", "Gemini", "Render"],
+    content: `An AI-powered invoice processing system for a German construction business. Supplier invoices are uploaded in batches, extracted, validated and assigned to projects and cost categories automatically — feeding a live post-calculation of every project.
+
+## My Role
+
+Full Stack Engineer — architecture, extraction pipeline, backend and dashboard.
+
+## Features
+
+- Batch upload of 20–50 PDFs with live progress and SHA-256 dedupe.
+- E-invoice parsing (ZUGFeRD / Factur-X / XRechnung) and Gemini extraction of PDFs and scans.
+- Validation in code: math, VAT, §13b, Skonto, IBAN and duplicate checks with self-repair retry.
+- Automatic project and cost-category assignment that learns from corrections.
+- Price catalog and cross-supplier price comparison with savings.
+- Delivery-note matching and quantity checks.
+- GoBD write-once archive, four user roles.
+- Node-based canvas view linking projects, categories and invoices.
+
+## Built With
+
+- **React + Vite** — dashboard with shadcn/ui
+- **FastAPI** — processing pipeline and worker on Render
+- **Supabase** — Postgres, auth and storage
+- **Gemini** — document extraction and matching`,
+  },
+  {
+    slug: "quiz-witty",
+    name: "Quiz Witty",
+    desc: "AI quiz platform for teachers and students",
+    category: "website",
+    href: "https://quizwitty.com/",
+    date: "2026-05-09",
+    ongoing: true,
+    tags: ["Next.js", "Supabase", "Gemini", "Tailwind CSS"],
+    content: `Quiz Witty is a teacher/student quiz platform. Teachers build quizzes by hand or with AI, publish and distribute them, and get graded reports with CLO attainment — while students take proctored quizzes from any device.
+
+## My Role
+
+Full Stack Engineer — designed and built the platform end-to-end.
+
+## Features
+
+- Full quiz lifecycle: create, build, publish, distribute, take, grade, report.
+- AI question generation with Gemini.
+- Code support in questions and options.
+- Proctoring: device fingerprinting and tab-switch detection.
+- CLO attainment calculation and reports.
+- Organizations with admins, teachers and students.
+- bKash payments for plans.
+
+## Built With
+
+- **Next.js 16** — App Router full-stack framework
+- **Supabase** — Postgres, auth, RLS and storage
+- **Gemini** — AI question generation
+- **Tailwind CSS + shadcn/ui** — UI`,
+  },
+  {
+    slug: "clo-plo-attainment",
+    name: "CLO PLO Tracking",
+    desc: "OBE / MQA outcome attainment tracker",
+    category: "website",
+    href: "https://cloplotracking.com/",
+    date: "2026-07-26",
+    ongoing: true,
+    tags: ["React", "Supabase", "TanStack Router", "shadcn/ui"],
+    content: `An Outcome-Based Education (OBE) attainment tracker for Malaysian higher-education programmes. Teachers upload MQA Table 4 documents, map Course Learning Outcomes to Programme Learning Outcomes and MQF clusters, and track attainment against targets.
+
+## My Role
+
+Full Stack Engineer — built the app, Supabase schema, RLS policies and Edge Functions.
+
+## Features
+
+- MQA Table 4 upload with AI-assisted field extraction and full review/edit UI.
+- CLO definitions with weights, thresholds and max marks.
+- CLO → PLO and CLO → MQF cluster mapping in the Table 4 layout.
+- Student Learning Time (SLT) distribution with auto-computed totals.
+- Course dashboard with CLO / PLO / MQF attainment charts.
+- CQI records for outcomes below target.
+- Superadmin institution management, approvals and data-cleanup wizard.
+
+## Built With
+
+- **React + Vite** — with TanStack Router and shadcn/ui
+- **Supabase** — Postgres, RLS and Edge Functions
+- **TypeScript** — end-to-end type safety`,
+  },
+  {
+    slug: "mitschke-immo-valuation",
+    name: "Mitschke Immo Valuation",
+    desc: "Instant property valuation for a German real estate agent",
+    category: "website",
+    href: "https://www.mitschke-immo.de/",
+    date: "2026-08-16",
+    ongoing: true,
+    tags: ["Next.js", "Firebase", "Three.js", "next-intl"],
+    content: `The new website for Martin Mitschke Immobilien, built around an instant, data-backed property valuation — no signup, no phone calls until the owner wants them.
+
+## My Role
+
+Full Stack Engineer — designed and built the site, valuation flow and admin area.
+
+## Features
+
+- Step-by-step valuation flow: property type, location, details and document upload.
+- Data-backed price estimate shown instantly.
+- German and English versions.
+- Admin dashboard for incoming leads and content.
+- 3D visuals with Three.js.
+- SEO for the local market (Mühldorf, Erding, Altötting, Landshut, Rosenheim).
+
+## Built With
+
+- **Next.js** — full-stack web framework
+- **Firebase** — backend and data storage
+- **Three.js** — 3D visuals
+- **next-intl** — internationalization`,
+  },
+  {
+    slug: "ucsi-merit-scholarship",
+    name: "UCSI Merit Scholarship",
+    desc: "Scholarship registration, proctored test & certificates",
+    category: "website",
+    href: "https://scholarship.ucsiuniversitybd.net/",
+    date: "2025-12-02",
+    ongoing: true,
+    tags: ["React", "Zustand", "PHP", "MySQL"],
+    content: `An integrated scholarship platform for UCSI University Bangladesh: a config-driven registration form, an emailed OTP-gated proctored placement test, server-side scoring, a scholarship certificate, and one admin dashboard that monitors everything.
+
+## My Role
+
+Full Stack Engineer — built the first scholarship system and its successor, the unified Merit Scholarship platform.
+
+## Features
+
+- Editable, config-driven registration form.
+- OTP-gated placement test with proctoring (fingerprint, tab-switch detection).
+- Server-side scoring and certificate generation with a certificate builder.
+- Separate scholarship and contest question templates.
+- Partner links and email templates.
+- Unified dashboard for form config, applicants, tests and answers.
+
+## Built With
+
+- **React 19 + Vite** — frontend with Zustand
+- **PHP 8** — backend API
+- **MySQL 8** — data storage`,
+  },
+  {
+    slug: "the-south-asian-story",
+    name: "The South Asian Story",
+    desc: "News platform for South Asian human rights stories",
+    category: "website",
+    href: "https://www.thesouthasianstory.org/",
+    date: "2026-05-23",
+    ongoing: true,
+    tags: ["Next.js", "Supabase", "FastAPI", "Gemini", "TipTap"],
+    content: `The South Asian Story is a modern news and opinion platform focused on human rights stories across South Asia, with an AI content pipeline behind the newsroom.
+
+## My Role
+
+Full Stack Engineer — built the site, admin panel and AI pipeline.
+
+## Features
+
+- News archive with filtering and search.
+- Op-ed and editorial sections with social sharing.
+- Story submission page with email notifications.
+- Admin panel with TipTap rich-text editor.
+- AI content pipeline: SerpAPI search → Gemini generation.
+- Dark mode and fully responsive design.
+
+## Built With
+
+- **Next.js 16 + React 19** — web framework
+- **Supabase** — database and auth
+- **FastAPI** — AI content pipeline
+- **Gemini + SerpAPI** — research and generation
+- **Resend** — email`,
+  },
+  {
+    slug: "faculty-attendance-system",
+    name: "Faculty Attendance System",
+    desc: "QR + GPS geofenced attendance for university faculty",
+    category: "website",
+    date: "2026-04-16",
+    ongoing: true,
+    tags: ["Next.js", "Supabase", "Leaflet", "QR Code"],
+    content: `A faculty attendance system for UCSI University Bangladesh. Teachers check in by scanning a QR code, and every record is verified against a per-faculty GPS geofence.
+
+## My Role
+
+Full Stack Engineer — built the system end-to-end.
+
+## Features
+
+- QR-code check-in/out with GPS location captured per record.
+- Per-faculty geofence (centre + radius) configured on a live Leaflet map.
+- Server-side distance check; out-of-geofence entries go to a flagged review queue.
+- Manual attendance entry and edits with remarks.
+- Append-only activity logs with role-scoped views.
+- Roles: Admin, Coordinator, Dean and Teacher, with multi-faculty membership.
+- Row Level Security on all core tables.
+
+## Built With
+
+- **Next.js** — full-stack web framework
+- **Supabase** — Postgres, auth and RLS
+- **Leaflet** — geofence maps`,
+  },
+  {
+    slug: "upword-ielts",
+    name: "Upword",
+    desc: "IELTS writing & listening vocabulary practice app",
+    category: "app",
+    date: "2026-09-28",
+    ongoing: true,
+    tags: ["Flutter", "Dart", "Riverpod"],
+    content: `Upword — "upgrade every word" — is a Flutter app for practising IELTS writing and listening vocabulary for Band 7+.
+
+## Features
+
+- 150+ curated IELTS writing words with practice modes.
+- Listening vocabulary practice.
+- No scores and no streaks — activity shown as a GitHub-style practice heatmap.
+- Map and chart views of progress.
+- Warm, journal-style design with illustrated onboarding.
+
+## Built With
+
+- **Flutter** — cross-platform mobile UI
+- **Riverpod** — state management`,
+  },
+  {
+    slug: "retour",
+    name: "Retour",
+    desc: "Return slip tracker & refund vault — German market",
+    category: "app",
+    date: "2026-07-16",
+    tags: ["Flutter", "Firebase", "RevenueCat", "Riverpod"],
+    content: `Retour keeps proof of every online-shopping return. Snap the paper return slip once, and the app stores the return number and label safely, tracks the parcel back to the warehouse and shows the expected refund.
+
+## My Role
+
+Mobile Engineer — built the Flutter app, billing and push notifications.
+
+## Features
+
+- Photo capture of return slips into a secure proof vault.
+- Return tracking to the warehouse with refund status.
+- Nearby drop-off points: post offices and parcel lockers.
+- Free, Plus and Pro plans with in-app subscriptions.
+- Push notifications for return updates.
+- German localization.
+
+## Built With
+
+- **Flutter** — cross-platform mobile UI
+- **Firebase** — backend and push messaging
+- **RevenueCat** — subscriptions
+- **Riverpod** — state management`,
+  },
+  {
+    slug: "chakma-translator",
+    name: "Chakma Translator",
+    desc: "RAG-based English / Bengali → Chakma translator",
+    category: "website",
+    date: "2026-07-14",
+    tags: ["Next.js", "Supabase", "pgvector", "Gemini", "RAG"],
+    content: `Chakma Translator (Changma) is a multilingual RAG translation system. Users query in English, Bengali or Chakma and get the Chakma translation with context — built on an original dataset digitized from printed Chakma dictionaries.
+
+## Features
+
+- 22,000+ entry Chakma ↔ Bengali dictionary OCR'd from two printed books and verified page by page.
+- ~2,000-row parallel sentence corpus (English, Bangla, Chakma, romanized, POS).
+- Structured grammar reference for morphology, case markers and verb conjugation.
+- Vector search with HNSW indexes plus trigram fallback.
+- Rule-based Bangla → Latin romanizer built from scratch.
+
+## Built With
+
+- **Next.js** — web app
+- **Supabase + pgvector** — vector database
+- **Gemini** — OCR, embeddings and generation`,
+  },
+  {
+    slug: "chakma-phonetic-keyboard",
+    name: "Chakma Phonetic Keyboard",
+    desc: "Chakma script input & transliteration engines",
+    category: "website",
+    github: "https://github.com/junechakma/chakma-phonetic-keyboard",
+    date: "2026-08-23",
+    tags: ["JavaScript", "Unicode", "NLP"],
+    content: `Chakma Script Tools — three transliteration engines around the Chakma script, plus web pages that drive them.
+
+## Features
+
+- Roman → Chakma phonetic typing with syllable buffer and Unicode reordering.
+- Bengali → Chakma transliteration with akshara segmentation and schwa heuristics.
+- Chakma → Bengali / Roman conversion.
+- Rules derived from a 1,155-sentence aligned corpus with confidence scores.
+- Zero-dependency ES modules with full mapping documentation.
+
+## Built With
+
+- **JavaScript** — dependency-free engines
+- **Unicode** — Chakma block handling`,
+  },
+  {
+    slug: "uttoron",
+    name: "Uttoron",
+    desc: "Mentorship platform for women in Bangladesh",
+    category: "website",
+    date: "2026-08-03",
+    tags: ["HTML", "CSS", "JavaScript"],
+    content: `Uttoron is a mentorship platform for women in Bangladesh, connecting mentees with women leaders through a guided cohort programme.
+
+## Features
+
+- Programme journey and growth areas.
+- Mentor profiles and directory.
+- Cohort gallery, FAQ and contact pages.
+- Fully responsive static site.
+
+## Built With
+
+- **HTML, CSS & JavaScript** — lightweight static site`,
+  },
+  {
+    slug: "ucsi-career-portal",
+    name: "UCSI Career Portal",
+    desc: "Job application portal & HR dashboard",
+    category: "website",
+    date: "2026-01-01",
+    tags: ["React", "PHP", "MySQL", "Tailwind CSS"],
+    content: `Career application portal for UCSI University Bangladesh. Applicants submit job applications through an OTP-verified public form; HR reviews, filters and triages them in an admin dashboard.
+
+## My Role
+
+Full Stack Engineer — built the application form, PHP API and React dashboard.
+
+## Features
+
+- Single-page application form with repeatable education, experience and referee rows.
+- Photo, signature and CV uploads.
+- Email OTP verification before anything is stored.
+- Application number issued on success; site-wide close with custom notice.
+- Dashboard overview by status, applicant type, department and position.
+- Server-side paginated applications table with filters and search.
+
+## Built With
+
+- **React + Vite** — admin dashboard
+- **PHP** — form handling and API
+- **MySQL** — data storage`,
+  },
+  {
+    slug: "wydiz",
+    name: "Wydiz",
+    desc: "Web, product & brand design studio website",
+    category: "website",
+    href: "https://wydiz.com/",
+    date: "2026-01-13",
+    tags: ["React", "Vite", "Tailwind CSS"],
+    content: `Website for Wydiz, a web, product and brand design studio.
+
+## Features
+
+- Studio showcase with case studies.
+- Services and pricing pages.
+- Contact and inquiry flow.
+- Responsive, animation-rich design.
+
+## Built With
+
+- **React + Vite** — frontend
+- **Tailwind CSS** — styling`,
+  },
+  {
+    slug: "nxtlab",
+    name: "NxTlab",
+    desc: "FutureTech research lab website — UFTB",
+    category: "website",
+    date: "2025-12-16",
+    tags: ["Next.js", "Tailwind CSS", "TypeScript"],
+    content: `Website for NxTlab, the FutureTech research and innovation lab at the University of Frontier Technology, Bangladesh.
+
+## Features
+
+- Lab overview and research areas.
+- Researcher profiles.
+- Publications list.
+- Responsive design.
+
+## Built With
+
+- **Next.js** — web framework
+- **Tailwind CSS** — styling`,
+  },
+  {
+    slug: "ucsi-device-inventory",
+    name: "UCSI Device Inventory",
+    desc: "IT device catalog & inventory manager",
+    category: "app",
+    date: "2026-08-13",
+    tags: ["Python", "SQLite", "Tkinter"],
+    content: `Desktop tools for UCSI University Bangladesh's IT team to catalog and manage lab PCs and devices, replacing scattered spreadsheets.
+
+## Features
+
+- Device catalog backed by SQLite with Excel import.
+- Search, edit and CSV export.
+- One-click launchers for Windows and macOS — no coding knowledge needed.
+
+## Built With
+
+- **Python** — application logic
+- **SQLite** — local database
+- **Tkinter** — desktop UI`,
+  },
+  {
+    slug: "ucsi-book-catalog",
+    name: "Book Catalog",
+    desc: "Desktop PDF book catalog for Windows",
+    category: "app",
+    date: "2026-07-28",
+    tags: ["Electron", "JavaScript"],
+    content: `A desktop app to catalog and manage PDF books stored across folders on a Windows PC.
+
+## Features
+
+- Excel-like table for managing books.
+- Open PDFs or reveal them in File Explorer.
+- Search by title, author or category.
+- CSV import and export; data stored locally.
+
+## Built With
+
+- **Electron** — desktop app framework`,
+  },
+  {
+    slug: "digital-books-repository",
+    name: "Digital Books Repository",
+    desc: "University digital library",
+    category: "website",
+    date: "2025-09-12",
+    tags: ["React", "TypeScript", "PHP", "MySQL"],
+    content: `A digital library for UCSI University Bangladesh where students and faculty browse and read the university's PDF book collection.
+
+## Features
+
+- Book browsing and search.
+- PDF storage with metadata.
+- Admin management of the collection.
+
+## Built With
+
+- **React + TypeScript** — frontend
+- **PHP** — backend API
+- **MySQL** — PDF and metadata storage`,
+  },
+  {
+    slug: "qamla-crew-website",
+    name: "Qamla Crew Website",
+    desc: "Hospitality staffing website — UK",
+    category: "website",
+    href: "https://qamlacrew.com/",
+    date: "2025-02-15",
+    tags: ["Next.js", "Tailwind CSS"],
+    content: `Marketing website for Qamla Crew, a UK hospitality staffing partner connecting businesses with reliable staff and professionals seeking flexible work.
+
+## Features
+
+- Employer and job-seeker journeys.
+- Candidacy application and hire-with-us forms.
+- Worker categories, FAQ and referral pages.
+- Privacy policy and account deletion pages for the companion app.
+
+## Built With
+
+- **Next.js** — web framework
+- **Tailwind CSS** — styling`,
+  },
+  {
     slug: "changmabhach",
     name: "ChangmaBhach",
     desc: "ML-powered Chakma language learning app",
@@ -253,7 +913,7 @@ Full-Stack Engineer — designed and developed the full website from UI to backe
     name: "Wexford",
     desc: "Education consultancy website for UK study abroad",
     category: "website",
-    href: "https://wexford.com/",
+    href: "https://wexfordeducare.com/",
     date: "2024-05-01",
     images: [
       "/project/wexford/wexford.png",

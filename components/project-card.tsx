@@ -57,8 +57,28 @@ export function ProjectCard({
               )}
             </h3>
           </Link>
-          {project.date && (
-            <p className="text-sm text-muted-foreground">{formatDate(project.date)}</p>
+          {(project.date || project.ongoing) && (
+            <p className="flex items-center gap-2 text-sm text-muted-foreground">
+              {project.date && formatDate(project.date)}
+              {project.ongoing && (
+                <span className="inline-flex items-center gap-1 rounded-md border border-dashed border-edge px-1.5 py-px font-mono text-xs">
+                  <span className="size-1.5 rounded-full bg-emerald-500" />
+                  In Progress
+                </span>
+              )}
+            </p>
+          )}
+          {project.tags && project.tags.length > 0 && (
+            <ul aria-label="Technologies used" className="mt-1 flex flex-wrap gap-1.5">
+              {project.tags.map((tag) => (
+                <li
+                  key={tag}
+                  className="rounded-md border border-edge bg-accent px-2 py-0.5 font-mono text-xs text-muted-foreground"
+                >
+                  {tag}
+                </li>
+              ))}
+            </ul>
           )}
         </div>
 
@@ -67,7 +87,7 @@ export function ProjectCard({
         />
       </div>
 
-      {/* Expandable: description + tags */}
+      {/* Expandable: description */}
       <div
         className={`overflow-hidden transition-all duration-250 ease-out ${
           expanded ? "max-h-48 opacity-100" : "max-h-0 opacity-0"
@@ -76,18 +96,6 @@ export function ProjectCard({
         <div className="flex flex-col gap-2 px-2 pb-2">
           {project.desc && (
             <p className="text-sm text-muted-foreground leading-relaxed">{project.desc}</p>
-          )}
-          {project.tags && project.tags.length > 0 && (
-            <div className="flex flex-wrap gap-1.5">
-              {project.tags.map((tag) => (
-                <span
-                  key={tag}
-                  className="rounded-md border border-edge bg-accent px-2 py-0.5 font-mono text-xs text-muted-foreground"
-                >
-                  {tag}
-                </span>
-              ))}
-            </div>
           )}
         </div>
       </div>

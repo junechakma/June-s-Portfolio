@@ -64,6 +64,12 @@ export default async function ProjectPage({
         </Link>
 
         <div className="flex items-center gap-2">
+          {project.ongoing && (
+            <span className="flex items-center gap-1.5 font-mono text-xs text-muted-foreground border border-dashed border-edge rounded-md px-2.5 py-1">
+              <span className="size-1.5 rounded-full bg-emerald-500" />
+              In Progress
+            </span>
+          )}
           {project.comingSoon && (
             <span className="font-mono text-xs text-muted-foreground border border-dashed border-edge rounded-md px-2.5 py-1">
               Coming Soon

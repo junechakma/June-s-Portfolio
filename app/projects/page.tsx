@@ -18,7 +18,7 @@ export default async function ProjectsPage({
 }) {
   const { category } = await searchParams;
   const filtered =
-    category === "app" || category === "website"
+    category === "app" || category === "website" || category === "agentic"
       ? PROJECTS.filter((p) => p.category === category)
       : PROJECTS;
 
@@ -48,6 +48,7 @@ export default async function ProjectsPage({
           total={PROJECTS.length}
           apps={PROJECTS.filter((p) => p.category === "app").length}
           websites={PROJECTS.filter((p) => p.category === "website").length}
+          agentic={PROJECTS.filter((p) => p.category === "agentic").length}
         />
       </Suspense>
 
