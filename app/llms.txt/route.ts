@@ -13,14 +13,15 @@ const content = `# june-chakma.vercel.app
 
 ## Sections
 
-- About: Fullstack developer (frontend, backend, mobile) specializing in React, Next.js, Node.js, Flutter, and AI-powered tooling. Co-founder of Wydiz. 25+ international freelance clients. Lab In-Charge at UCSI University BD. B-JET program Web Developer.
-- Experience: UCSI University Bangladesh, Freelance (Fiverr/Upwork), Daffodil International University, CompileQ.
+- About: Fullstack developer (frontend, backend, mobile) specializing in React, Next.js, Node.js, Flutter, and AI-powered tooling. Co-founder of Wydiz. 25+ international freelance clients. Executive Officer (IT), FCSDI at UCSI University Bangladesh. B-JET program Web Developer. Researcher in low-resource language computing (Chakma script).
+- Experience: Executive Officer (IT), FCSDI — UCSI University Bangladesh (current; previously Lab In-Charge & Assistant to the Dean), Web Developer for a Japanese education company via B-JET — 4 projects (TankyuLog, Sakura English, BJET Moji, BJET Gakkou), Freelance (Fiverr/Upwork), Daffodil International University, CompileQ.
 - Education: M.Sc. & B.Sc. in Educational Technology and Engineering — University of Frontier Technology, Bangladesh.
 - Tech Stack: Next.js, React, TypeScript, Flutter, Dart, Tailwind CSS, Firebase, Framer Motion, Three.js, GSAP, Supabase, PostgreSQL, Blender, Claude, Gemini.
-- Projects: Receipt Scanner, Qamla Crew, Class Response System, The Social Meet, ChangmaBhach, Buddhimotta, and more.
+- Projects: Receipt Scanner, Qamla Crew, AI YouTube Video Pipeline, Faculty Attendance System, UCSI Merit Scholarship, UCSI Career Portal, Chakma Translator, Chakma Phonetic Keyboard, ChangmaBhach, Buddhimotta, and more.
+- Research: Chakma phonetic input & transliteration engines; Changma — RAG-based Chakma translation system (both ongoing, 2026).
 - Training: B-JET (Bangladesh-Japan ICT Engineers' Training), Grameenphone Entrepreneur Program.
-- Achievements: Published research paper in Elsevier SSHO, Co-authored book at Amar Ekushey Book Fair 2024.
-- Easter Egg: A fully playable Snake game is embedded in the portfolio cover banner — controllable via arrow keys or WASD, with sound effects and increasing speed.
+- Achievements: Co-author of two peer-reviewed papers — Elsevier SSHO (2025) and IEEE ICCIT 2025; co-wrote a book showcased at Amar Ekushey Book Fair 2024.
+- Easter Egg: The portfolio cover banner is a playable mini-arcade — Dino Run, Snake, Cave Flyer, Breakout, Invaders and Asteroids — with keyboard, mouse and touch controls, sound effects and saved best scores.
 `;
 
 export const dynamic = "force-static";

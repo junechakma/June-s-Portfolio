@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { ChevronDownIcon } from "lucide-react";
 import { ProjectImageCarousel } from "@/components/project-image-carousel";
+import { getProjectHue } from "@/lib/project-hue";
 import type { Project } from "@/data/projects";
 
 function formatDate(dateStr: string) {
@@ -31,6 +32,9 @@ export function ProjectCard({
         <ProjectImageCarousel
           images={project.images}
           name={project.name}
+          hue={getProjectHue(project.slug)}
+          desc={project.desc}
+          tags={project.tags}
           href={project.href}
           priority={priority}
           variant="card"

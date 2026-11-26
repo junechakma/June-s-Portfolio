@@ -6,6 +6,7 @@ import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { PROJECTS, getProjectBySlug } from "@/data/projects";
 import { ProjectImageCarousel } from "@/components/project-image-carousel";
+import { getProjectHue } from "@/lib/project-hue";
 import { Prose } from "@/components/ui/prose";
 
 function formatDate(dateStr: string) {
@@ -127,6 +128,9 @@ export default async function ProjectPage({
         <ProjectImageCarousel
           images={project.images}
           name={project.name}
+          hue={getProjectHue(project.slug)}
+          desc={project.desc}
+          tags={project.tags}
           href={project.href}
           priority
           variant="detail"

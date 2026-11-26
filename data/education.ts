@@ -22,7 +22,7 @@ export const EDUCATION: Experience[] = [
         employmentPeriod: { start: "01.2020", end: "01.2025" },
         icon: "education",
         description: `- Graduated with a CGPA of **3.58**.
-- Co-authored a research paper titled **"Reimagining Personalized Learning: A Gamified, Culturally Responsive Approach to Multiple Intelligence Assessment through the Buddhimotta App"** — under review at Elsevier SSHO.
+- Co-authored a research paper titled **"Reimagining Personalized Learning: A Gamified, Culturally Responsive Approach to Multiple Intelligence Assessment through the Buddhimotta App"** — published in Elsevier SSHO (2025).
 - Co-wrote **"Technology in Education & Smart Bangladesh"** (Gourab Prokashon), showcased at Amar Ekushey Book Fair 2024. ISBN: 9789849875499.`,
         skills: ["Educational Technology", "Research", "Academic Writing", "Mobile Learning", "CGPA 3.58"],
       },

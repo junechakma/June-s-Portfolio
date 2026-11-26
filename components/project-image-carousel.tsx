@@ -7,26 +7,147 @@ import { ChevronLeftIcon, ChevronRightIcon } from "lucide-react";
 // Spread hues evenly across the wheel using 15 distinct stops
 const HUE_STOPS = [0, 24, 48, 72, 96, 120, 150, 180, 210, 240, 265, 290, 315, 335, 355];
 
-function getBgColor(name: string): { light: string; dark: string } {
+function getHue(name: string) {
   let h = 0;
   for (let i = 0; i < name.length; i++) h = (h * 31 + name.charCodeAt(i)) >>> 0;
-  const hue = HUE_STOPS[h % HUE_STOPS.length];
+  return HUE_STOPS[h % HUE_STOPS.length];
+}
+
+function getBgColor(hue: number): { light: string; dark: string } {
   return {
     light: `hsl(${hue}, 65%, 91%)`,
     dark: `hsl(${hue}, 22%, 20%)`,
   };
 }
 
+/** Generated banner for projects without screenshots: hue is derived from the name. */
+function FallbackBanner({
+  name,
+  desc,
+  tags,
+  href,
+  hue,
+  isDark,
+  isDetail,
+}: {
+  hue: number;
+  name: string;
+  desc?: string;
+  tags?: string[];
+  href?: string;
+  isDark: boolean;
+  isDetail: boolean;
+}) {
+  const hue2 = (hue + 45) % 360;
+  const ink = isDark ? `hsl(${hue}, 55%, 86%)` : `hsl(${hue}, 45%, 24%)`;
+  const soft = isDark ? `hsla(${hue}, 60%, 70%, 0.35)` : `hsla(${hue}, 55%, 45%, 0.28)`;
+  const blobA = isDark ? `hsla(${hue}, 70%, 45%, 0.45)` : `hsla(${hue}, 85%, 72%, 0.75)`;
+  const blobB = isDark ? `hsla(${hue2}, 70%, 45%, 0.35)` : `hsla(${hue2}, 85%, 75%, 0.65)`;
+  const chipBg = isDark ? `hsla(${hue}, 40%, 12%, 0.55)` : `hsla(0, 0%, 100%, 0.6)`;
+  const label = href?.replace(/^https?:\/\//, "").replace(/\/$/, "");
+
+  return (
+    <div className={`relative w-full overflow-hidden ${isDetail ? "aspect-[16/9]" : "aspect-[1200/630]"}`}>
+      {/* Gradient blobs */}
+      <div
+        className="absolute -left-[15%] -top-[35%] aspect-square w-[70%] rounded-full blur-3xl"
+        style={{ background: blobA }}
+      />
+      <div
+        className="absolute -bottom-[45%] right-[-10%] aspect-square w-[65%] rounded-full blur-3xl"
+        style={{ background: blobB }}
+      />
+
+      {/* Dot grid */}
+      <div
+        className="absolute inset-0 [mask-image:linear-gradient(to_bottom_right,transparent_10%,black_70%)]"
+        style={{
+          backgroundImage: `radial-gradient(${soft} 1px, transparent 1px)`,
+          backgroundSize: "14px 14px",
+        }}
+      />
+
+      {/* Concentric rings + monogram */}
+      <svg
+        aria-hidden
+        viewBox="0 0 200 200"
+        className="absolute -right-[6%] top-1/2 h-[125%] -translate-y-1/2"
+        fill="none"
+      >
+        {[96, 76, 56, 36].map((r) => (
+          <circle key={r} cx="100" cy="100" r={r} stroke={soft} strokeWidth="1" strokeDasharray={r === 76 ? "3 5" : undefined} />
+        ))}
+        <text
+          x="100"
+          y="100"
+          textAnchor="middle"
+          dominantBaseline="central"
+          fontSize="64"
+          fontWeight="700"
+          fill={soft}
+          style={{ fontFamily: "var(--font-sans)" }}
+        >
+          {name.charAt(0).toUpperCase()}
+        </text>
+      </svg>
+
+      {/* Text */}
+      <div className={`relative flex h-full flex-col justify-between ${isDetail ? "p-6 sm:p-8" : "p-4 sm:p-5"}`}>
+        <span
+          className="w-fit max-w-[70%] truncate rounded-full px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-widest backdrop-blur-sm"
+          style={{ background: chipBg, color: ink }}
+        >
+          {label ?? "project"}
+        </span>
+
+        <div className="flex max-w-[72%] flex-col gap-1.5">
+          <span
+            className={`font-semibold leading-tight tracking-tight text-balance ${isDetail ? "text-3xl sm:text-5xl" : "text-2xl sm:text-3xl"}`}
+            style={{ color: ink }}
+          >
+            {name}
+          </span>
+          {desc && (
+            <span
+              className={`line-clamp-2 leading-snug opacity-80 ${isDetail ? "text-sm sm:text-base" : "text-xs sm:text-sm"}`}
+              style={{ color: ink }}
+            >
+              {desc}
+            </span>
+          )}
+          {tags && tags.length > 0 && (
+            <div className="mt-1.5 flex flex-wrap gap-1.5">
+              {tags.slice(0, isDetail ? 5 : 3).map((t) => (
+                <span
+                  key={t}
+                  className="rounded-md px-1.5 py-0.5 font-mono text-[10px] backdrop-blur-sm"
+                  style={{ background: chipBg, color: ink }}
+                >
+                  {t}
+                </span>
+              ))}
+            </div>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}
+
 type Props = {
   images?: string[];
   name: string;
+  hue?: number;
+  desc?: string;
+  tags?: string[];
   href?: string;
   priority?: boolean;
   variant?: "card" | "detail";
 };
 
-export function ProjectImageCarousel({ images, name, href, priority, variant = "card" }: Props) {
-  const bgColor = getBgColor(name);
+export function ProjectImageCarousel({ images, name, hue: hueProp, desc, tags, href, priority, variant = "card" }: Props) {
+  const hue = hueProp ?? getHue(name);
+  const bgColor = getBgColor(hue);
   const [isDark, setIsDark] = useState(false);
   useEffect(() => {
     const check = () => setIsDark(document.documentElement.classList.contains("dark"));
@@ -134,13 +255,7 @@ export function ProjectImageCarousel({ images, name, href, priority, variant = "
           ))}
         </div>
       ) : (
-        <div
-          className={`relative w-full flex items-end p-4 ${isDetail ? "aspect-[16/9]" : "aspect-[1200/630]"}`}
-        >
-          <span className="font-mono text-xs text-muted-foreground/60 truncate">
-            {href?.replace(/^https?:\/\//, "") ?? name}
-          </span>
-        </div>
+        <FallbackBanner hue={hue} name={name} desc={desc} tags={tags} href={href} isDark={isDark} isDetail={isDetail} />
       )}
 
       {/* Ring overlay */}

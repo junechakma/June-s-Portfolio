@@ -33,7 +33,7 @@ import Link from "next/link";
 
 const JOB_ICONS: Record<string, React.ReactNode> = {
   "Co-founder": <LightbulbIcon />,
-  "Lab In-Charge": <BriefcaseBusinessIcon />,
+  "Executive Officer (IT)": <BriefcaseBusinessIcon />,
 };
 
 export default async function Home() {

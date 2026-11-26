@@ -61,7 +61,17 @@ export const PROJECTS: Project[] = [
     appStore: "https://apps.apple.com/us/app/qamlacrew/id6755341717",
     date: "2024-09-01",
     featured: true,
-    images: ["/project/qamla-crew.png"],
+    images: [
+      "/project/qamla-crew/00-feature-graphic.jpg",
+      "/project/qamla-crew/01-brand.jpg",
+      "/project/qamla-crew/02-discover.jpg",
+      "/project/qamla-crew/03-earnings.jpg",
+      "/project/qamla-crew/04-today.jpg",
+      "/project/qamla-crew/05-shifts.jpg",
+      "/project/qamla-crew/06-hours.jpg",
+      "/project/qamla-crew/07-reports.jpg",
+      "/project/qamla-crew/08-people.jpg",
+    ],
     tags: ["Flutter", "Dart", "Firebase", "Supabase"],
     content: `- Cross-platform mobile app for managing field workers and crew schedules.
 - Published on Apple App Store and Google Play Store.
@@ -532,12 +542,133 @@ Full Stack Engineer — built the system end-to-end.
 - **Leaflet** — geofence maps`,
   },
   {
+    slug: "tankyu-log",
+    name: "TankyuLog",
+    desc: "Inquiry-learning activity log for Japanese high schools",
+    category: "website",
+    date: "2026-05-27",
+    tags: ["Next.js", "Supabase", "next-intl", "Tiptap", "Recharts"],
+    content: `A web app for "Integrated Inquiry Time" (総合的な探究の時間), a required subject in Japanese high schools. Student teams log their inquiry work for each lesson, and teachers follow and guide every team from one place. Built through B-JET for a **Japanese education company**, for a school pilot starting June 2026.
+
+## My Role
+
+Full Stack Developer: turned the client's functional specification into a working MVP, from database to UI.
+
+## Features
+
+- Shared team accounts (20 teams) plus individual teacher accounts, with a first-login password change and teacher-run password resets.
+- One activity log per lesson date: title, rich-text body, inquiry step (Question → Gather → Analyze → Present), and file attachments.
+- Teachers post instructions for each lesson; teams reply, and teachers comment with their name shown on each comment.
+- Progress dashboard showing every team's submissions and inquiry stage at a glance.
+- Tablet-first, responsive Japanese UI.
+
+## Built With
+
+- **Next.js** — full-stack framework
+- **Supabase** — Postgres, storage and Row Level Security
+- **Tiptap** — rich-text editor
+- **Recharts** — progress charts
+- **next-intl** — Japanese localisation`,
+  },
+  {
+    slug: "sakura-english",
+    name: "Sakura English",
+    desc: "Gamified English vocabulary & sentence trainer for Japanese high schoolers",
+    category: "website",
+    date: "2026-07-21",
+    tags: ["JavaScript", "HTML", "CSS", "Web Audio"],
+    content: `A lightweight English study app for Japanese high school students, built through B-JET for a **Japanese education company**. It's a single static page with no backend: content comes from JSON files that editors can update, and each student's progress is saved in their browser.
+
+## My Role
+
+Frontend Developer: designed and built the whole app, including the content format and the developer guide for editors.
+
+## Features
+
+- Three quiz modes: vocabulary (multiple choice), sentences (fill in the blank) and matching cards.
+- Works in both directions: English → Japanese and Japanese → English.
+- Content split into parts and weeks; passing a week unlocks the next one on an S-curve path.
+- Hearts, combos, XP and confetti, plus an option to skip items already answered correctly.
+- Japanese and English interface (Japanese by default), with a mascot cat.
+- No framework and no build step, so schools can host it anywhere.
+
+## Built With
+
+- **Vanilla JavaScript, HTML & CSS** — no framework, no build
+- **JSON content files** — editor-managed curriculum
+- **Web Audio API** — sound effects
+- **localStorage** — per-student progress`,
+  },
+  {
+    slug: "bjet-moji",
+    name: "BJET Moji",
+    desc: "Hiragana & Katakana learning app — online & fully offline editions",
+    category: "website",
+    date: "2026-04-23",
+    tags: ["Next.js", "TypeScript", "Tailwind CSS", "Supabase", "Web Audio"],
+    content: `A Duolingo-style app for mastering all 92 Hiragana and Katakana characters. It started as the kana platform for around 800 B-JET trainees per cohort. I then built a **client edition** for a Japanese education company: a fully offline, no-account version that exports to static files and can be hosted anywhere.
+
+## My Role
+
+Full Stack Developer: built the B-JET platform and adapted it into the client edition.
+
+## Features
+
+- **Learn**: full Hiragana and Katakana charts with native audio, animated stroke order and vocabulary.
+- **Practice**: multiple choice, typing or listening, with chosen scripts, chart rows and direction (kana ↔ romaji).
+- **Type Kana**: a rapid drill where you see a character, type its reading and move straight on.
+- **Mastery Test**: 20 mixed questions (reading, listening, typing) in 10 minutes.
+- **Dashboard & Analytics**: XP levels, day streaks, a year-long activity heatmap and automatically flagged weak characters.
+- B-JET version: Applicant-ID login, admin tracking of each trainee's progress, and Excel export.
+- Client edition: no server and no database; progress is kept in the browser.
+
+## Built With
+
+- **Next.js** — App Router, static export for the client edition
+- **TypeScript & Tailwind CSS**
+- **Supabase** — auth and activity tracking (B-JET version)
+- **Web Audio API** — kana audio sprite and sound effects`,
+  },
+  {
+    slug: "bjet-gakkou",
+    name: "BJET Gakkou",
+    desc: "AI-powered Japanese / JLPT online school — lessons, quizzes & audio from textbook pages",
+    category: "website",
+    date: "2026-03-16",
+    tags: ["Next.js", "Supabase", "Gemini", "Firebase", "TTS"],
+    content: `An online school for learning Japanese and preparing for the JLPT, with separate admin, teacher and student portals. Teachers upload photos of textbook pages, and AI turns them into quizzes, grammar lessons and spoken listening dialogues. Built through B-JET for a **Japanese education company**.
+
+## My Role
+
+Full Stack Developer: built the platform end-to-end, including the AI generation pipeline, analytics and push notifications.
+
+## Features
+
+- Admins manage courses, teachers and students, including approving enrolment requests.
+- Teachers plan each course by weeks and days, linked to textbook page ranges and skills (Kanji, Vocabulary, Grammar, Reading, Listening).
+- **AI quiz generation** from textbook page photos, with multiple-choice and fill-in-the-blank questions, answers and explanations, which the teacher previews before saving.
+- Teacher-tuned AI settings: JLPT level, question mix, focus skills and custom instructions.
+- **AI grammar lessons** plus two-voice Japanese conversations turned into audio, using only Kanji students have already learned.
+- Students get instant feedback after each answer, timed quizzes, XP, daily streaks, a leaderboard, Playground replay and Catch-Up mode.
+- Live colour-coded score sheet with class rankings, per-skill weak spots, attendance and Excel export.
+- Daily quiz reminders sent as push notifications.
+
+## Built With
+
+- **Next.js** — full-stack framework
+- **Supabase** — Postgres and auth
+- **Google Gemini** — quiz, grammar and dialogue generation, plus TTS
+- **Firebase Cloud Messaging** — push reminders
+- **SheetJS** — Excel export`,
+  },
+  {
     slug: "upword-ielts",
     name: "Upword",
     desc: "IELTS writing & listening vocabulary practice app",
     category: "app",
     date: "2026-09-28",
     ongoing: true,
+    images: ["/project/upword/upword-icon.png"],
     tags: ["Flutter", "Dart", "Riverpod"],
     content: `Upword — "upgrade every word" — is a Flutter app for practising IELTS writing and listening vocabulary for Band 7+.
 
@@ -789,6 +920,7 @@ Full Stack Engineer — built the application form, PHP API and React dashboard.
     category: "website",
     href: "https://qamlacrew.com/",
     date: "2025-02-15",
+    images: ["/project/qamla-crew.png"],
     tags: ["Next.js", "Tailwind CSS"],
     content: `Marketing website for Qamla Crew, a UK hospitality staffing partner connecting businesses with reliable staff and professionals seeking flexible work.
 
