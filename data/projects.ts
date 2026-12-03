@@ -86,6 +86,7 @@ export const PROJECTS: Project[] = [
     href: "https://classresponse.com/",
     date: "2024-03-01",
     images: [
+      "/project/hero/class-response-system.jpg",
       "/project/class-response/crs-dashboard.png",
       "/project/class-response/crs-session-analytics.png",
       "/project/class-response/crs-qr.png",
@@ -117,9 +118,10 @@ Full Stack Engineer — designed and developed the entire system end-to-end, fro
     name: "The Social Meet",
     desc: "A personalized social messaging app",
     category: "app",
-    href: "https://www.thesocialmeet.com/",
+    href: "https://thesocialmeet.com/",
     date: "2023-11-01",
     images: [
+      "/project/hero/the-social-meet.jpg",
       "/project/social-meet/social-meet1.jpg",
       "/project/social-meet/social-meet2.jpg",
       "/project/social-meet/social-meet3.jpg",
@@ -237,6 +239,7 @@ Full-Stack Engineer — built the entire mobile app and backend infrastructure a
     desc: "University meeting management — agendas to action items",
     category: "website",
     href: "https://meetgone.com/",
+    images: ["/project/hero/meetgone.jpg"],
     date: "2026-10-08",
     ongoing: true,
     tags: ["React", "FastAPI", "PostgreSQL", "TanStack", "Resend"],
@@ -268,6 +271,8 @@ Full Stack Engineer — scoped, designed and built the system end-to-end: React 
     name: "Project N",
     desc: "Student project & assignment tracking for universities",
     category: "website",
+    href: "https://www.projala.com/",
+    images: ["/project/hero/project-n.jpg"],
     date: "2026-10-04",
     ongoing: true,
     tags: ["React", "TanStack", "FastAPI", "Neon Postgres"],
@@ -361,6 +366,7 @@ Full Stack Engineer — architecture, extraction pipeline, backend and dashboard
     desc: "AI quiz platform for teachers and students",
     category: "website",
     href: "https://quizwitty.com/",
+    images: ["/project/hero/quiz-witty.jpg"],
     date: "2026-05-09",
     ongoing: true,
     tags: ["Next.js", "Supabase", "Gemini", "Tailwind CSS"],
@@ -393,6 +399,7 @@ Full Stack Engineer — designed and built the platform end-to-end.
     desc: "OBE / MQA outcome attainment tracker",
     category: "website",
     href: "https://cloplotracking.com/",
+    images: ["/project/hero/clo-plo-attainment.jpg"],
     date: "2026-07-26",
     ongoing: true,
     tags: ["React", "Supabase", "TanStack Router", "shadcn/ui"],
@@ -424,6 +431,7 @@ Full Stack Engineer — built the app, Supabase schema, RLS policies and Edge Fu
     desc: "Instant property valuation for a German real estate agent",
     category: "website",
     href: "https://www.mitschke-immo.de/",
+    images: ["/project/hero/mitschke-immo-valuation.jpg"],
     date: "2026-08-16",
     ongoing: true,
     tags: ["Next.js", "Firebase", "Three.js", "next-intl"],
@@ -455,6 +463,7 @@ Full Stack Engineer — designed and built the site, valuation flow and admin ar
     desc: "Scholarship registration, proctored test & certificates",
     category: "website",
     href: "https://scholarship.ucsiuniversitybd.net/",
+    images: ["/project/hero/ucsi-merit-scholarship.jpg"],
     date: "2025-12-02",
     ongoing: true,
     tags: ["React", "Zustand", "PHP", "MySQL"],
@@ -485,6 +494,7 @@ Full Stack Engineer — built the first scholarship system and its successor, th
     desc: "News platform for South Asian human rights stories",
     category: "website",
     href: "https://www.thesouthasianstory.org/",
+    images: ["/project/hero/the-south-asian-story.jpg"],
     date: "2026-05-23",
     ongoing: true,
     tags: ["Next.js", "Supabase", "FastAPI", "Gemini", "TipTap"],
@@ -814,6 +824,7 @@ Full Stack Engineer — built the application form, PHP API and React dashboard.
     desc: "Web, product & brand design studio website",
     category: "website",
     href: "https://wydiz.com/",
+    images: ["/project/hero/wydiz.jpg"],
     date: "2026-01-13",
     tags: ["React", "Vite", "Tailwind CSS"],
     content: `Website for Wydiz, a web, product and brand design studio.
@@ -920,7 +931,7 @@ Full Stack Engineer — built the application form, PHP API and React dashboard.
     category: "website",
     href: "https://qamlacrew.com/",
     date: "2025-02-15",
-    images: ["/project/qamla-crew.png"],
+    images: ["/project/hero/qamla-crew-website.jpg", "/project/qamla-crew.png"],
     tags: ["Next.js", "Tailwind CSS"],
     content: `Marketing website for Qamla Crew, a UK hospitality staffing partner connecting businesses with reliable staff and professionals seeking flexible work.
 
@@ -1013,6 +1024,7 @@ Full-Stack Engineer — built the mobile app, trained the ML model, and integrat
     href: "https://mitschke-immo.de/",
     date: "2024-01-01",
     images: [
+      "/project/hero/mitschke-immo.jpg",
       "/project/martin-mitschke/martin-mitschke.png",
       "/project/martin-mitschke/martin-mitschke2.png",
       "/project/martin-mitschke/martin-mitschke3.png",
@@ -1048,6 +1060,7 @@ Full-Stack Engineer — designed and developed the full website from UI to backe
     href: "https://wexfordeducare.com/",
     date: "2024-05-01",
     images: [
+      "/project/hero/wexford.jpg",
       "/project/wexford/wexford.png",
       "/project/wexford/wexford2.png",
       "/project/wexford/wexford3.png",
@@ -1082,7 +1095,7 @@ Frontend Engineer — built the full website UI with a focus on lead generation 
     category: "website",
     href: "https://compileq.co.uk/",
     date: "2024-04-01",
-    images: ["/project/compileq.png"],
+    images: ["/project/hero/compileq.jpg", "/project/compileq.png"],
     tags: ["Next.js", "TypeScript", "Tailwind CSS", "Framer Motion"],
     content: `- Corporate marketing website for CompileQ, a UK-based software company.
 - Designed with a modern, professional aesthetic using Framer Motion animations.
@@ -1096,7 +1109,7 @@ Frontend Engineer — built the full website UI with a focus on lead generation 
     category: "website",
     href: "http://fly-the-plane.vercel.app/",
     date: "2023-07-01",
-    images: ["/project/fly-the-plane.png"],
+    images: ["/project/hero/fly-the-plane.jpg", "/project/fly-the-plane.png"],
     tags: ["Three.js", "JavaScript", "WebGL"],
     content: `- Browser-based 3D flying game built with Three.js and WebGL.
 - Procedurally generated terrain with real-time physics simulation.
@@ -1110,7 +1123,7 @@ Frontend Engineer — built the full website UI with a focus on lead generation 
     category: "website",
     href: "https://limoncellolondon.co.uk/",
     date: "2023-12-01",
-    images: ["/project/lemoncello.png"],
+    images: ["/project/hero/limoncello-london.jpg", "/project/lemoncello.png"],
     tags: ["Next.js", "Tailwind CSS"],
     content: `- Elegant restaurant website for Limoncello, a London-based Italian dining venue.
 - Features menu showcasing, reservation links, and location information.

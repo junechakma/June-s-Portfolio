@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { ChevronDownIcon } from "lucide-react";
+import { ArrowUpRightIcon, ChevronDownIcon, EyeIcon } from "lucide-react";
 import { ProjectImageCarousel } from "@/components/project-image-carousel";
 import { getProjectHue } from "@/lib/project-hue";
 import type { Project } from "@/data/projects";
@@ -24,22 +24,51 @@ export function ProjectCard({
 }) {
   const [expanded, setExpanded] = useState(false);
 
+  const externalUrl = project.comingSoon
+    ? undefined
+    : project.href ?? project.appStore ?? project.playStore;
+  const externalLabel = project.href ? "Visit site" : "Get the app";
+
   return (
     <div className="group/card flex flex-col gap-2 p-2 max-sm:screen-line-before max-sm:screen-line-after sm:nth-[2n+1]:screen-line-before sm:nth-[2n+1]:screen-line-after">
 
-      {/* Carousel — always links to detail page; carousel buttons stopPropagation */}
-      <Link href={`/projects/${project.slug}`} className="block">
-        <ProjectImageCarousel
-          images={project.images}
-          name={project.name}
-          hue={getProjectHue(project.slug)}
-          desc={project.desc}
-          tags={project.tags}
-          href={project.href}
-          priority={priority}
-          variant="card"
-        />
-      </Link>
+      {/* Carousel — links to detail page; hover reveals quick actions */}
+      <div className="group/media relative">
+        <Link href={`/projects/${project.slug}`} className="block" tabIndex={-1} aria-hidden>
+          <ProjectImageCarousel
+            images={project.images}
+            name={project.name}
+            hue={getProjectHue(project.slug)}
+            desc={project.desc}
+            tags={project.tags}
+            href={project.href}
+            priority={priority}
+            variant="card"
+          />
+        </Link>
+
+        {/* Hover overlay — backdrop ignores pointer so carousel autoplay + click-through still work */}
+        <div className="pointer-events-none absolute inset-0 flex items-center justify-center gap-2 rounded-xl bg-black/0 opacity-0 transition-all duration-200 group-hover/media:bg-black/35 group-hover/media:opacity-100 group-focus-within/media:bg-black/35 group-focus-within/media:opacity-100 max-sm:items-end max-sm:justify-end max-sm:bg-transparent max-sm:p-2 max-sm:opacity-100">
+          <Link
+            href={`/projects/${project.slug}`}
+            className="pointer-events-auto inline-flex items-center gap-1.5 rounded-full bg-white/95 px-3.5 py-1.5 text-sm font-medium text-zinc-900 shadow-md backdrop-blur-sm transition-transform hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white max-sm:px-2.5 max-sm:py-1 max-sm:text-xs"
+          >
+            <EyeIcon className="size-4 max-sm:size-3.5" />
+            View details
+          </Link>
+          {externalUrl && (
+            <a
+              href={externalUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="pointer-events-auto inline-flex items-center gap-1.5 rounded-full bg-zinc-900/90 px-3.5 py-1.5 text-sm font-medium text-white shadow-md ring-1 ring-white/20 backdrop-blur-sm transition-transform hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white max-sm:px-2.5 max-sm:py-1 max-sm:text-xs"
+            >
+              {externalLabel}
+              <ArrowUpRightIcon className="size-4 max-sm:size-3.5" />
+            </a>
+          )}
+        </div>
+      </div>
 
       {/* Title + date row */}
       <div
