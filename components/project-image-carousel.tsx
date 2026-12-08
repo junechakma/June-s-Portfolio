@@ -20,6 +20,51 @@ function getBgColor(hue: number): { light: string; dark: string } {
   };
 }
 
+function shapeVariant(name: string) {
+  let h = 7;
+  for (let i = 0; i < name.length; i++) h = (h * 17 + name.charCodeAt(i)) >>> 0;
+  return h % 4;
+}
+
+/** Quiet geometric composition for generated banners (no letters). */
+function AbstractShape({ variant, fill, stroke }: { variant: number; fill: string; stroke: string }) {
+  switch (variant) {
+    case 0: // circle with offset square outline
+      return (
+        <>
+          <circle cx="112" cy="92" r="58" fill={fill} />
+          <rect x="62" y="96" width="76" height="76" rx="14" stroke={stroke} strokeWidth="1.2" />
+        </>
+      );
+    case 1: // nested quarter arcs
+      return (
+        <>
+          <path d="M40 170 A130 130 0 0 1 170 40 L170 170 Z" fill={fill} />
+          {[100, 70, 40].map((r) => (
+            <path key={r} d={`M${170 - r} 170 A${r} ${r} 0 0 1 170 ${170 - r}`} stroke={stroke} strokeWidth="1.2" />
+          ))}
+        </>
+      );
+    case 2: // tilted pill with a dot
+      return (
+        <>
+          <rect x="50" y="72" width="120" height="56" rx="28" fill={fill} transform="rotate(-30 110 100)" />
+          <rect x="50" y="72" width="120" height="56" rx="28" stroke={stroke} strokeWidth="1.2" transform="rotate(-30 110 100) translate(-14 22)" />
+          <circle cx="62" cy="58" r="10" fill={fill} />
+        </>
+      );
+    default: // half circle over a line grid
+      return (
+        <>
+          <path d="M40 120 A70 70 0 0 1 180 120 Z" fill={fill} />
+          {[132, 146, 160].map((y) => (
+            <line key={y} x1="40" y1={y} x2="180" y2={y} stroke={stroke} strokeWidth="1.2" />
+          ))}
+        </>
+      );
+  }
+}
+
 /** Generated banner for projects without screenshots: hue is derived from the name. */
 function FallbackBanner({
   name,
@@ -40,6 +85,7 @@ function FallbackBanner({
 }) {
   const ink = isDark ? `hsl(${hue}, 55%, 86%)` : `hsl(${hue}, 45%, 24%)`;
   const soft = isDark ? `hsla(${hue}, 30%, 70%, 0.18)` : `hsla(${hue}, 30%, 40%, 0.14)`;
+  const shapeFill = isDark ? `hsla(${hue}, 30%, 65%, 0.1)` : `hsla(${hue}, 40%, 50%, 0.09)`;
   const chipBg = isDark ? `hsla(${hue}, 40%, 12%, 0.55)` : `hsla(0, 0%, 100%, 0.6)`;
   const label = href?.replace(/^https?:\/\//, "").replace(/\/$/, "");
 
@@ -54,28 +100,14 @@ function FallbackBanner({
         }}
       />
 
-      {/* Concentric rings + monogram */}
+      {/* Abstract shape, picked per project */}
       <svg
         aria-hidden
         viewBox="0 0 200 200"
-        className="absolute -right-[6%] top-1/2 h-[125%] -translate-y-1/2"
+        className="absolute -right-[4%] top-1/2 h-[115%] -translate-y-1/2"
         fill="none"
       >
-        {[96, 76, 56, 36].map((r) => (
-          <circle key={r} cx="100" cy="100" r={r} stroke={soft} strokeWidth="1" strokeDasharray={r === 76 ? "3 5" : undefined} />
-        ))}
-        <text
-          x="100"
-          y="100"
-          textAnchor="middle"
-          dominantBaseline="central"
-          fontSize="64"
-          fontWeight="700"
-          fill={soft}
-          style={{ fontFamily: "var(--font-sans)" }}
-        >
-          {name.charAt(0).toUpperCase()}
-        </text>
+        <AbstractShape variant={shapeVariant(name)} fill={shapeFill} stroke={soft} />
       </svg>
 
       {/* Text */}
