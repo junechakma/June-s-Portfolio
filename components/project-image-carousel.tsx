@@ -15,8 +15,8 @@ function getHue(name: string) {
 
 function getBgColor(hue: number): { light: string; dark: string } {
   return {
-    light: `hsl(${hue}, 65%, 91%)`,
-    dark: `hsl(${hue}, 22%, 20%)`,
+    light: `hsl(${hue}, 30%, 96%)`,
+    dark: `hsl(${hue}, 10%, 15%)`,
   };
 }
 
@@ -38,29 +38,16 @@ function FallbackBanner({
   isDark: boolean;
   isDetail: boolean;
 }) {
-  const hue2 = (hue + 45) % 360;
   const ink = isDark ? `hsl(${hue}, 55%, 86%)` : `hsl(${hue}, 45%, 24%)`;
-  const soft = isDark ? `hsla(${hue}, 60%, 70%, 0.35)` : `hsla(${hue}, 55%, 45%, 0.28)`;
-  const blobA = isDark ? `hsla(${hue}, 70%, 45%, 0.45)` : `hsla(${hue}, 85%, 72%, 0.75)`;
-  const blobB = isDark ? `hsla(${hue2}, 70%, 45%, 0.35)` : `hsla(${hue2}, 85%, 75%, 0.65)`;
+  const soft = isDark ? `hsla(${hue}, 30%, 70%, 0.18)` : `hsla(${hue}, 30%, 40%, 0.14)`;
   const chipBg = isDark ? `hsla(${hue}, 40%, 12%, 0.55)` : `hsla(0, 0%, 100%, 0.6)`;
   const label = href?.replace(/^https?:\/\//, "").replace(/\/$/, "");
 
   return (
     <div className={`relative w-full overflow-hidden ${isDetail ? "aspect-[16/9]" : "aspect-[1200/630]"}`}>
-      {/* Gradient blobs */}
-      <div
-        className="absolute -left-[15%] -top-[35%] aspect-square w-[70%] rounded-full blur-3xl"
-        style={{ background: blobA }}
-      />
-      <div
-        className="absolute -bottom-[45%] right-[-10%] aspect-square w-[65%] rounded-full blur-3xl"
-        style={{ background: blobB }}
-      />
-
       {/* Dot grid */}
       <div
-        className="absolute inset-0 [mask-image:linear-gradient(to_bottom_right,transparent_10%,black_70%)]"
+        className="absolute inset-0"
         style={{
           backgroundImage: `radial-gradient(${soft} 1px, transparent 1px)`,
           backgroundSize: "14px 14px",
