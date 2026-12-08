@@ -1139,6 +1139,13 @@ const keyRank = (slug: string) => {
   return i === -1 ? KEY_PROJECT_SLUGS.length : i;
 };
 
-/** Key projects first (in KEY_PROJECT_SLUGS order), then the rest in their original order. */
+const hasCover = (p: Project) => (p.images?.length ?? 0) > 0;
+
+/**
+ * Key projects first (in KEY_PROJECT_SLUGS order), then projects with screenshots,
+ * then those without (generated banners). Each group keeps its original order.
+ */
 export const sortKeyProjectsFirst = (projects: Project[]) =>
-  [...projects].sort((a, b) => keyRank(a.slug) - keyRank(b.slug));
+  [...projects].sort(
+    (a, b) => keyRank(a.slug) - keyRank(b.slug) || Number(hasCover(b)) - Number(hasCover(a))
+  );
