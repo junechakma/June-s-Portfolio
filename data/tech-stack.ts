@@ -35,6 +35,8 @@ export const TECH_STACK: Tech[] = [
   { name: "Qwen", href: "https://qwen.ai/", iconUrl: `${LOBE}/qwen-color.svg`, group: "AI & Agents" },
   { name: "GLM", href: "https://z.ai/", iconUrl: `${LOBE}/zhipu-color.svg`, group: "AI & Agents" },
   { name: "Fish Audio", href: "https://fish.audio/", iconUrl: `${LOBE}/fishaudio.svg`, group: "AI & Agents", theme: true },
+  { name: "Antigravity", href: "https://antigravity.google/", iconUrl: `${LOBE}/antigravity-color.svg`, group: "AI & Agents" },
+  { name: "Google AI Studio", href: "https://aistudio.google.com/", iconUrl: `${LOBE}/aistudio.svg`, group: "AI & Agents", theme: true },
   { name: "Cursor", href: "https://cursor.com/", iconUrl: `${LOBE}/cursor.svg`, group: "AI & Agents", theme: true },
   { name: "Model Context Protocol", href: "https://modelcontextprotocol.io/", iconUrl: `${SIMPLE}/modelcontextprotocol`, group: "AI & Agents", theme: true },
   // ── Frontend ─────────────────────────────────────────────
@@ -53,13 +55,17 @@ export const TECH_STACK: Tech[] = [
   { name: "Python", href: "https://www.python.org/", iconUrl: `${DEVICON}/python/python-original.svg`, group: "Backend & Data" },
   { name: "FastAPI", href: "https://fastapi.tiangolo.com/", iconUrl: `${DEVICON}/fastapi/fastapi-original.svg`, group: "Backend & Data" },
   { name: "Node.js", href: "https://nodejs.org/", iconUrl: `${DEVICON}/nodejs/nodejs-original.svg`, group: "Backend & Data" },
+  { name: "NestJS", href: "https://nestjs.com/", iconUrl: `${DEVICON}/nestjs/nestjs-original.svg`, group: "Backend & Data" },
   { name: "PHP", href: "https://www.php.net/", iconUrl: `${DEVICON}/php/php-original.svg`, group: "Backend & Data" },
   { name: "Supabase", href: "https://supabase.com/", iconUrl: `${DEVICON}/supabase/supabase-original.svg`, group: "Backend & Data" },
   { name: "PostgreSQL", href: "https://www.postgresql.org/", iconUrl: `${DEVICON}/postgresql/postgresql-original.svg`, group: "Backend & Data" },
+  { name: "Prisma", href: "https://www.prisma.io/", iconUrl: `${SIMPLE}/prisma`, group: "Backend & Data", theme: true },
+  { name: "Redis", href: "https://redis.io/", iconUrl: `${DEVICON}/redis/redis-original.svg`, group: "Backend & Data" },
   { name: "Neon", href: "https://neon.com/", iconUrl: `${SIMPLE}/neon`, group: "Backend & Data" },
   { name: "MySQL", href: "https://www.mysql.com/", iconUrl: `${DEVICON}/mysql/mysql-original.svg`, group: "Backend & Data" },
   { name: "SQLite", href: "https://www.sqlite.org/", iconUrl: `${DEVICON}/sqlite/sqlite-original.svg`, group: "Backend & Data" },
   { name: "Firebase", href: "https://firebase.google.com/", iconUrl: `${DEVICON}/firebase/firebase-plain.svg`, group: "Backend & Data" },
+  { name: "Garage S3", href: "https://garagehq.deuxfleurs.fr/", iconUrl: "https://garagehq.deuxfleurs.fr/images/garage-logo.svg", group: "Backend & Data" },
   { name: "Resend", href: "https://resend.com/", iconUrl: `${SIMPLE}/resend`, group: "Backend & Data", theme: true },
 
   // ── Mobile & Desktop ─────────────────────────────────────
@@ -72,4 +78,7 @@ export const TECH_STACK: Tech[] = [
   { name: "Blender", href: "https://www.blender.org/", iconUrl: `${DEVICON}/blender/blender-original.svg`, group: "Media & Deploy" },
   { name: "Vercel", href: "https://vercel.com/", iconUrl: `${DEVICON}/vercel/vercel-original.svg`, group: "Media & Deploy", theme: true },
   { name: "Render", href: "https://render.com/", iconUrl: `${SIMPLE}/render`, group: "Media & Deploy", theme: true },
+  { name: "Docker", href: "https://www.docker.com/", iconUrl: `${DEVICON}/docker/docker-original.svg`, group: "Media & Deploy" },
+  { name: "Dokploy", href: "https://dokploy.com/", iconUrl: "/tech/dokploy.svg", group: "Media & Deploy", theme: true },
+  { name: "Contabo VPS", href: "https://contabo.com/", iconUrl: `${SIMPLE}/contabo`, group: "Media & Deploy" },
 ];

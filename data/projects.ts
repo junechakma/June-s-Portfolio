@@ -369,7 +369,7 @@ Full Stack Engineer — architecture, extraction pipeline, backend and dashboard
     images: ["/project/hero/quiz-witty.jpg"],
     date: "2026-05-09",
     ongoing: true,
-    tags: ["Next.js", "Supabase", "Gemini", "Tailwind CSS"],
+    tags: ["Next.js", "React", "NestJS", "PostgreSQL", "Prisma", "Gemini", "S3", "Docker", "VPS"],
     content: `Quiz Witty is a teacher/student quiz platform. Teachers build quizzes by hand or with AI, publish and distribute them, and get graded reports with CLO attainment — while students take proctored quizzes from any device.
 
 ## My Role
@@ -388,10 +388,14 @@ Full Stack Engineer — designed and built the platform end-to-end.
 
 ## Built With
 
-- **Next.js 16** — App Router full-stack framework
-- **Supabase** — Postgres, auth, RLS and storage
-- **Gemini** — AI question generation
-- **Tailwind CSS + shadcn/ui** — UI`,
+- **Next.js** — landing page
+- **React + Vite + TanStack** — dashboard SPA
+- **NestJS** — backend API with JWT auth
+- **PostgreSQL + Prisma** — database and ORM
+- **Garage S3** — file storage
+- **Gemini** — AI question generation and grading
+- **Tailwind CSS + shadcn/ui** — UI
+- **Docker + Dokploy on a VPS** — self-hosted deployment`,
   },
   {
     slug: "clo-plo-attainment",
@@ -497,7 +501,7 @@ Full Stack Engineer — built the first scholarship system and its successor, th
     images: ["/project/hero/the-south-asian-story.jpg"],
     date: "2026-05-23",
     ongoing: true,
-    tags: ["Next.js", "Supabase", "FastAPI", "Gemini", "TipTap"],
+    tags: ["Next.js", "FastAPI", "Gemini", "TipTap", "VPS"],
     content: `The South Asian Story is a modern news and opinion platform focused on human rights stories across South Asia, with an AI content pipeline behind the newsroom.
 
 ## My Role
@@ -516,10 +520,10 @@ Full Stack Engineer — built the site, admin panel and AI pipeline.
 ## Built With
 
 - **Next.js 16 + React 19** — web framework
-- **Supabase** — database and auth
-- **FastAPI** — AI content pipeline
+- **FastAPI** — backend API and AI content pipeline
 - **Gemini + SerpAPI** — research and generation
-- **Resend** — email`,
+- **Resend** — email
+- **VPS** — self-hosted deployment`,
   },
   {
     slug: "faculty-attendance-system",
@@ -955,6 +959,7 @@ Full Stack Engineer — built the application form, PHP API and React dashboard.
     href: "https://june-chakma.vercel.app/apps/changmabhach.html",
     date: "2023-08-01",
     images: [
+      "/project/hero/changmabhach.jpg",
       "/project/changmabhach/changmabhach1.png",
       "/project/changmabhach/changmabhach2.png",
       "/project/changmabhach/changmabhach3.png",

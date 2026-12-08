@@ -31,6 +31,17 @@ import { CollapsibleSection } from "@/components/collapsible-section";
 import { ProjectCard } from "@/components/project-card";
 import Link from "next/link";
 
+const KEY_PROJECT_SLUGS = [
+  "changmabhach",
+  "quiz-witty",
+  "the-south-asian-story",
+  "mitschke-immo-valuation",
+];
+
+const KEY_PROJECTS = KEY_PROJECT_SLUGS
+  .map((slug) => PROJECTS.find((p) => p.slug === slug))
+  .filter((p): p is (typeof PROJECTS)[number] => Boolean(p));
+
 const JOB_ICONS: Record<string, React.ReactNode> = {
   "Co-founder": <LightbulbIcon />,
   "Executive Officer (IT)": <BriefcaseBusinessIcon />,
@@ -282,7 +293,7 @@ export default async function Home() {
             <div />
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2">
-            {PROJECTS.slice(0, 4).map((project, index) => (
+            {KEY_PROJECTS.map((project, index) => (
               <ProjectCard key={project.name} project={project} priority={index <= 3} />
             ))}
           </div>
