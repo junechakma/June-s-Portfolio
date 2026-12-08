@@ -850,15 +850,17 @@ Full Stack Engineer — built the application form, PHP API and React dashboard.
     name: "NxTlab",
     desc: "FutureTech research lab website — UFTB",
     category: "website",
+    href: "https://nxtlab.site/",
+    images: ["/project/hero/nxtlab.jpg"],
     date: "2025-12-16",
     tags: ["Next.js", "Tailwind CSS", "TypeScript"],
     content: `Website for NxTlab, the FutureTech research and innovation lab at the University of Frontier Technology, Bangladesh.
 
 ## Features
 
-- Lab overview and research areas.
-- Researcher profiles.
-- Publications list.
+- Featured research carousel and research focus areas by faculty.
+- Projects, publications, mentors, events and news sections.
+- Lab stats: publications, funded research and members.
 - Responsive design.
 
 ## Built With
