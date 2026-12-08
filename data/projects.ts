@@ -869,27 +869,6 @@ Full Stack Engineer — built the application form, PHP API and React dashboard.
 - **Tailwind CSS** — styling`,
   },
   {
-    slug: "ucsi-device-inventory",
-    name: "UCSI Device Inventory",
-    desc: "IT device catalog & inventory manager",
-    category: "app",
-    date: "2026-08-13",
-    tags: ["Python", "SQLite", "Tkinter"],
-    content: `Desktop tools for UCSI University Bangladesh's IT team to catalog and manage lab PCs and devices, replacing scattered spreadsheets.
-
-## Features
-
-- Device catalog backed by SQLite with Excel import.
-- Search, edit and CSV export.
-- One-click launchers for Windows and macOS — no coding knowledge needed.
-
-## Built With
-
-- **Python** — application logic
-- **SQLite** — local database
-- **Tkinter** — desktop UI`,
-  },
-  {
     slug: "ucsi-book-catalog",
     name: "Book Catalog",
     desc: "Desktop PDF book catalog for Windows",
