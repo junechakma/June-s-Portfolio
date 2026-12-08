@@ -79,6 +79,71 @@ export const PROJECTS: Project[] = [
 - Built with Flutter for seamless iOS and Android experience.`,
   },
   {
+    slug: "meetgone",
+    name: "MeetGone",
+    desc: "University meeting management — agendas to action items",
+    category: "website",
+    href: "https://meetgone.com/",
+    images: ["/project/hero/meetgone.jpg"],
+    date: "2026-10-08",
+    ongoing: true,
+    tags: ["React", "FastAPI", "PostgreSQL", "TanStack", "Resend"],
+    content: `MeetGone is a meeting management system for universities. It calls, runs and follows up formal meetings — administrative (UMC, SMC, Syndicate) and academic (ACM, faculty meetings) — from the first agenda to the last completed action item.
+
+## My Role
+
+Full Stack Engineer — scoped, designed and built the system end-to-end: React web app, FastAPI service and Postgres schema.
+
+## Features
+
+- Call a meeting with agenda and automatic email notice to members.
+- Attendance capture during the meeting.
+- Proceedings prepared by the secretary: discussions and decisions per agenda item.
+- Minutes checked and approved by the chair.
+- Action items tracked until completed, carried forward to the next meeting.
+- Multi-institution onboarding: institutions apply, the platform admin approves.
+- Staff import from CSV, academic and administrative roles and units, removable demo data.
+
+## Built With
+
+- **React + Vite** — web app with TanStack Router & Query and shadcn/ui
+- **FastAPI** — REST API
+- **PostgreSQL** — relational data storage
+- **Resend** — transactional email`,
+  },
+  {
+    slug: "project-n",
+    name: "Project N",
+    desc: "Student project & assignment tracking for universities",
+    category: "website",
+    href: "https://www.projala.com/",
+    images: ["/project/hero/project-n.jpg"],
+    date: "2026-10-04",
+    ongoing: true,
+    tags: ["React", "TanStack", "FastAPI", "Neon Postgres"],
+    content: `Project N is a web platform for supervising student projects. Every project shows its current phase, next deadline and latest submission — supervisors run projects, students submit work, and Deans and Heads monitor everything.
+
+## My Role
+
+Full Stack Engineer — building the dashboard, landing page and backend.
+
+## Features
+
+- Phase-locked project timeline with versioned submissions.
+- Review and approval queue with approval rights and Dean overrides.
+- Multiple supervisors per project, group leaders and supervisor succession.
+- Activity log, calendar and reports.
+- Two workspace types: Institution and Supervision.
+- Role-aware navigation for Student, Supervisor, Head, Dean and Admin.
+- Light/dark mode, responsive, accessible, RTL support.
+
+## Built With
+
+- **React 19 + Vite** — dashboard with shadcn/ui, TanStack Router, Query and Table
+- **FastAPI** — backend API
+- **Neon Postgres** — serverless database`,
+  },
+  {
     slug: "class-response-system",
     name: "Class Response System",
     desc: "AI analytics & anonymous educational feedback",
@@ -232,71 +297,6 @@ Full-Stack Engineer — built the entire mobile app and backend infrastructure a
 - **Gemini** — audio analysis, translation and TTS
 - **Demucs** — source separation
 - **FFmpeg** — audio extraction, mixing and muxing`,
-  },
-  {
-    slug: "meetgone",
-    name: "MeetGone",
-    desc: "University meeting management — agendas to action items",
-    category: "website",
-    href: "https://meetgone.com/",
-    images: ["/project/hero/meetgone.jpg"],
-    date: "2026-10-08",
-    ongoing: true,
-    tags: ["React", "FastAPI", "PostgreSQL", "TanStack", "Resend"],
-    content: `MeetGone is a meeting management system for universities. It calls, runs and follows up formal meetings — administrative (UMC, SMC, Syndicate) and academic (ACM, faculty meetings) — from the first agenda to the last completed action item.
-
-## My Role
-
-Full Stack Engineer — scoped, designed and built the system end-to-end: React web app, FastAPI service and Postgres schema.
-
-## Features
-
-- Call a meeting with agenda and automatic email notice to members.
-- Attendance capture during the meeting.
-- Proceedings prepared by the secretary: discussions and decisions per agenda item.
-- Minutes checked and approved by the chair.
-- Action items tracked until completed, carried forward to the next meeting.
-- Multi-institution onboarding: institutions apply, the platform admin approves.
-- Staff import from CSV, academic and administrative roles and units, removable demo data.
-
-## Built With
-
-- **React + Vite** — web app with TanStack Router & Query and shadcn/ui
-- **FastAPI** — REST API
-- **PostgreSQL** — relational data storage
-- **Resend** — transactional email`,
-  },
-  {
-    slug: "project-n",
-    name: "Project N",
-    desc: "Student project & assignment tracking for universities",
-    category: "website",
-    href: "https://www.projala.com/",
-    images: ["/project/hero/project-n.jpg"],
-    date: "2026-10-04",
-    ongoing: true,
-    tags: ["React", "TanStack", "FastAPI", "Neon Postgres"],
-    content: `Project N is a web platform for supervising student projects. Every project shows its current phase, next deadline and latest submission — supervisors run projects, students submit work, and Deans and Heads monitor everything.
-
-## My Role
-
-Full Stack Engineer — building the dashboard, landing page and backend.
-
-## Features
-
-- Phase-locked project timeline with versioned submissions.
-- Review and approval queue with approval rights and Dean overrides.
-- Multiple supervisors per project, group leaders and supervisor succession.
-- Activity log, calendar and reports.
-- Two workspace types: Institution and Supervision.
-- Role-aware navigation for Student, Supervisor, Head, Dean and Admin.
-- Light/dark mode, responsive, accessible, RTL support.
-
-## Built With
-
-- **React 19 + Vite** — dashboard with shadcn/ui, TanStack Router, Query and Table
-- **FastAPI** — backend API
-- **Neon Postgres** — serverless database`,
   },
   {
     slug: "ai-testing-toolkit",
