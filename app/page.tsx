@@ -24,23 +24,12 @@ import { TRAINING } from "@/data/training";
 import { ACHIEVEMENTS } from "@/data/achievements";
 import { ExperienceItem } from "@/components/experience-item";
 import { AchievementItem } from "@/components/achievement-item";
-import { PROJECTS } from "@/data/projects";
+import { PROJECTS, KEY_PROJECTS } from "@/data/projects";
 import { TechStackCarousel } from "@/components/tech-stack-carousel";
 import { RESEARCH } from "@/data/research";
 import { CollapsibleSection } from "@/components/collapsible-section";
 import { ProjectCard } from "@/components/project-card";
 import Link from "next/link";
-
-const KEY_PROJECT_SLUGS = [
-  "changmabhach",
-  "quiz-witty",
-  "the-south-asian-story",
-  "mitschke-immo-valuation",
-];
-
-const KEY_PROJECTS = KEY_PROJECT_SLUGS
-  .map((slug) => PROJECTS.find((p) => p.slug === slug))
-  .filter((p): p is (typeof PROJECTS)[number] => Boolean(p));
 
 const JOB_ICONS: Record<string, React.ReactNode> = {
   "Co-founder": <LightbulbIcon />,

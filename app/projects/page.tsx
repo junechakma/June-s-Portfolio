@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
 import { ArrowLeftIcon } from "lucide-react";
-import { PROJECTS } from "@/data/projects";
+import { PROJECTS, sortKeyProjectsFirst } from "@/data/projects";
 import { ProjectCard } from "@/components/project-card";
 import { ProjectFilterTabs } from "@/components/project-filter-tabs";
 
@@ -17,10 +17,11 @@ export default async function ProjectsPage({
   searchParams: Promise<{ category?: string }>;
 }) {
   const { category } = await searchParams;
-  const filtered =
+  const filtered = sortKeyProjectsFirst(
     category === "app" || category === "website" || category === "agentic"
       ? PROJECTS.filter((p) => p.category === category)
-      : PROJECTS;
+      : PROJECTS
+  );
 
   return (
     <div className="mx-auto md:max-w-4xl border-x border-edge min-h-screen">

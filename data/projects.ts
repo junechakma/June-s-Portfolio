@@ -1140,3 +1140,24 @@ Frontend Engineer — built the full website UI with a focus on lead generation 
 export function getProjectBySlug(slug: string) {
   return PROJECTS.find((p) => p.slug === slug);
 }
+
+// Highlighted projects: shown on the home page and first on /projects, in this order.
+export const KEY_PROJECT_SLUGS = [
+  "changmabhach",
+  "quiz-witty",
+  "the-south-asian-story",
+  "mitschke-immo-valuation",
+];
+
+export const KEY_PROJECTS = KEY_PROJECT_SLUGS
+  .map((slug) => PROJECTS.find((p) => p.slug === slug))
+  .filter((p): p is Project => Boolean(p));
+
+const keyRank = (slug: string) => {
+  const i = KEY_PROJECT_SLUGS.indexOf(slug);
+  return i === -1 ? KEY_PROJECT_SLUGS.length : i;
+};
+
+/** Key projects first (in KEY_PROJECT_SLUGS order), then the rest in their original order. */
+export const sortKeyProjectsFirst = (projects: Project[]) =>
+  [...projects].sort((a, b) => keyRank(a.slug) - keyRank(b.slug));
