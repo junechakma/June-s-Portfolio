@@ -144,6 +144,62 @@ Full Stack Engineer — building the dashboard, landing page and backend.
 - **Neon Postgres** — serverless database`,
   },
   {
+    slug: "clo-plo-attainment",
+    name: "CLO PLO Tracking",
+    desc: "OBE / MQA outcome attainment tracker",
+    category: "website",
+    href: "https://cloplotracking.com/",
+    images: ["/project/hero/clo-plo-attainment.jpg"],
+    date: "2026-07-26",
+    ongoing: true,
+    tags: ["React", "Supabase", "TanStack Router", "shadcn/ui"],
+    content: `An Outcome-Based Education (OBE) attainment tracker for Malaysian higher-education programmes. Teachers upload MQA Table 4 documents, map Course Learning Outcomes to Programme Learning Outcomes and MQF clusters, and track attainment against targets.
+
+## My Role
+
+Full Stack Engineer — built the app, Supabase schema, RLS policies and Edge Functions.
+
+## Features
+
+- MQA Table 4 upload with AI-assisted field extraction and full review/edit UI.
+- CLO definitions with weights, thresholds and max marks.
+- CLO → PLO and CLO → MQF cluster mapping in the Table 4 layout.
+- Student Learning Time (SLT) distribution with auto-computed totals.
+- Course dashboard with CLO / PLO / MQF attainment charts.
+- CQI records for outcomes below target.
+- Superadmin institution management, approvals and data-cleanup wizard.
+
+## Built With
+
+- **React + Vite** — with TanStack Router and shadcn/ui
+- **Supabase** — Postgres, RLS and Edge Functions
+- **TypeScript** — end-to-end type safety`,
+  },
+  {
+    slug: "upword-ielts",
+    name: "Upword",
+    desc: "IELTS writing & listening vocabulary practice app",
+    category: "app",
+    date: "2026-09-28",
+    ongoing: true,
+    images: ["/project/upword/upword-icon.png"],
+    tags: ["Flutter", "Dart", "Riverpod"],
+    content: `Upword — "upgrade every word" — is a Flutter app for practising IELTS writing and listening vocabulary for Band 7+.
+
+## Features
+
+- 150+ curated IELTS writing words with practice modes.
+- Listening vocabulary practice.
+- No scores and no streaks — activity shown as a GitHub-style practice heatmap.
+- Map and chart views of progress.
+- Warm, journal-style design with illustrated onboarding.
+
+## Built With
+
+- **Flutter** — cross-platform mobile UI
+- **Riverpod** — state management`,
+  },
+  {
     slug: "class-response-system",
     name: "Class Response System",
     desc: "AI analytics & anonymous educational feedback",
@@ -398,38 +454,6 @@ Full Stack Engineer — designed and built the platform end-to-end.
 - **Docker + Dokploy on a VPS** — self-hosted deployment`,
   },
   {
-    slug: "clo-plo-attainment",
-    name: "CLO PLO Tracking",
-    desc: "OBE / MQA outcome attainment tracker",
-    category: "website",
-    href: "https://cloplotracking.com/",
-    images: ["/project/hero/clo-plo-attainment.jpg"],
-    date: "2026-07-26",
-    ongoing: true,
-    tags: ["React", "Supabase", "TanStack Router", "shadcn/ui"],
-    content: `An Outcome-Based Education (OBE) attainment tracker for Malaysian higher-education programmes. Teachers upload MQA Table 4 documents, map Course Learning Outcomes to Programme Learning Outcomes and MQF clusters, and track attainment against targets.
-
-## My Role
-
-Full Stack Engineer — built the app, Supabase schema, RLS policies and Edge Functions.
-
-## Features
-
-- MQA Table 4 upload with AI-assisted field extraction and full review/edit UI.
-- CLO definitions with weights, thresholds and max marks.
-- CLO → PLO and CLO → MQF cluster mapping in the Table 4 layout.
-- Student Learning Time (SLT) distribution with auto-computed totals.
-- Course dashboard with CLO / PLO / MQF attainment charts.
-- CQI records for outcomes below target.
-- Superadmin institution management, approvals and data-cleanup wizard.
-
-## Built With
-
-- **React + Vite** — with TanStack Router and shadcn/ui
-- **Supabase** — Postgres, RLS and Edge Functions
-- **TypeScript** — end-to-end type safety`,
-  },
-  {
     slug: "mitschke-immo-valuation",
     name: "Mitschke Immo Valuation",
     desc: "Instant property valuation for a German real estate agent",
@@ -674,30 +698,6 @@ Full Stack Developer: built the platform end-to-end, including the AI generation
 - **Google Gemini** — quiz, grammar and dialogue generation, plus TTS
 - **Firebase Cloud Messaging** — push reminders
 - **SheetJS** — Excel export`,
-  },
-  {
-    slug: "upword-ielts",
-    name: "Upword",
-    desc: "IELTS writing & listening vocabulary practice app",
-    category: "app",
-    date: "2026-09-28",
-    ongoing: true,
-    images: ["/project/upword/upword-icon.png"],
-    tags: ["Flutter", "Dart", "Riverpod"],
-    content: `Upword — "upgrade every word" — is a Flutter app for practising IELTS writing and listening vocabulary for Band 7+.
-
-## Features
-
-- 150+ curated IELTS writing words with practice modes.
-- Listening vocabulary practice.
-- No scores and no streaks — activity shown as a GitHub-style practice heatmap.
-- Map and chart views of progress.
-- Warm, journal-style design with illustrated onboarding.
-
-## Built With
-
-- **Flutter** — cross-platform mobile UI
-- **Riverpod** — state management`,
   },
   {
     slug: "retour",
