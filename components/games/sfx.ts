@@ -17,8 +17,9 @@ let ac: AudioContext | null = null;
 let master: GainNode | null = null;
 let noiseBuf: AudioBuffer | null = null;
 
-/** sample file (in /audio/sfx) and its playback level */
-const SAMPLES: Partial<Record<SfxName, { file: string; vol: number }>> = {
+/** sample file (in /audio/sfx), its playback level, and optional pitch from the sfx arg */
+type Sample = { file: string; vol: number; rate?: (arg: number) => number };
+const SAMPLES: Partial<Record<SfxName, Sample>> = {
   start: { file: "start", vol: 0.8 },
   jump: { file: "jump", vol: 0.55 },
   land: { file: "land", vol: 0.9 },
@@ -27,11 +28,22 @@ const SAMPLES: Partial<Record<SfxName, { file: string; vol: number }>> = {
   era: { file: "era", vol: 0.6 },
   gameover: { file: "gameover", vol: 0.7 },
   best: { file: "best", vol: 0.9 },
+  // snake, cave, breakout, invaders, asteroids (turn / march / thrust stay synth: they fire constantly)
+  eat: { file: "eat", vol: 0.8 },
+  collect: { file: "collect", vol: 0.8 },
+  shoot: { file: "shoot", vol: 0.35 },
+  explode: { file: "explode", vol: 0.6 },
+  pop: { file: "pop", vol: 0.6 },
+  life: { file: "life", vol: 0.9 },
+  level: { file: "level", vol: 0.8 },
+  paddle: { file: "paddle", vol: 0.6 },
+  wall: { file: "wall", vol: 0.45 },
+  brick: { file: "brick", vol: 0.55, rate: (row) => 1 + row * 0.08 },
 };
 const buffers: Partial<Record<SfxName, AudioBuffer>> = {};
 
-/** bytes (~26 KB total) are fetched when the game cover loads, so the first tap already has them */
-const raw = typeof window === "undefined" ? [] : (Object.entries(SAMPLES) as [SfxName, { file: string }][]).map(
+/** bytes (~50 KB total) are fetched when the game cover loads, so the first tap already has them */
+const raw = typeof window === "undefined" ? [] : (Object.entries(SAMPLES) as [SfxName, Sample][]).map(
   ([name, s]) => [name, fetch(`/audio/sfx/${s.file}.mp3`).then((r) => (r.ok ? r.arrayBuffer() : Promise.reject()))] as const,
 );
 raw.forEach(([, p]) => p.catch(() => { /* keep the synth fallback */ }));
@@ -45,12 +57,14 @@ function loadSamples(a: AudioContext) {
   }
 }
 
-function sample(a: AudioContext, name: SfxName) {
+function sample(a: AudioContext, name: SfxName, arg: number) {
   const buf = buffers[name];
   if (!buf) return false;
   const src = a.createBufferSource(), g = a.createGain();
   src.buffer = buf;
-  g.gain.value = SAMPLES[name]?.vol ?? 0.7;
+  const def = SAMPLES[name];
+  g.gain.value = def?.vol ?? 0.7;
+  if (def?.rate) src.playbackRate.value = def.rate(arg);
   src.connect(g).connect(master!);
   src.start();
   return true;
@@ -140,7 +154,7 @@ export const play: Sfx = (name, arg = 0) => {
   if (muted) return;
   const a = ctx();
   if (!a) return;
-  if (sample(a, name)) return;
+  if (sample(a, name, arg)) return;
   switch (name) {
     case "start": notes(a, [660, 990], 0.06, 0.08); break;
     case "jump": tone(a, { f0: 360, f1: 760, dur: 0.12, vol: 0.09 }); break;
