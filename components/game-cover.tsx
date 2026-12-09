@@ -66,11 +66,11 @@ export function GameCover({ className }: { className?: string }) {
         <button
           type="button"
           onClick={toggleMenu}
-          aria-label={menu ? "Close game menu" : "Open game menu"}
+          aria-label={menu ? "Close game menu" : "More games"}
           className={chip}
         >
           {menu ? <X className="size-4" /> : <Gamepad2 className="size-4" />}
-          {menu ? "Close" : "Games"}
+          {menu ? "Close" : "More"}
         </button>
         <button
           type="button"

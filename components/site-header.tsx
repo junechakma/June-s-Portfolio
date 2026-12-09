@@ -27,7 +27,7 @@ export function SiteHeader() {
         <div className="flex items-center gap-1">
           <SearchButton />
 
-          <SimpleTooltip content="Coding since 14y/o">
+          <SimpleTooltip content="Coding since 2020">
             <a
               href="https://github.com/junechakma"
               target="_blank"

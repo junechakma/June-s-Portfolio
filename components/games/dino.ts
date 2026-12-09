@@ -3,10 +3,10 @@ import type { Sfx } from "./sfx";
 import { ERAS, drawEraHud, eraAt, layer, type View } from "./dino-eras";
 
 /** `era` is fixed at spawn, so old-era obstacles scroll out while new ones arrive */
-type Obs = { x: number; n: number; bird: boolean; low: boolean; era: number };
+type Obs = { x: number; n: number; bird: boolean; low: boolean; era: number; passed?: boolean };
 type Snap = {
   score: number; h: number; vy: number; t: number; dist: number; next: number;
-  ducking: boolean; seed: number; obs: Obs[]; dx: number;
+  ducking: boolean; seed: number; obs: Obs[]; dx: number; era: number;
 };
 
 class Dino implements Game {
@@ -16,6 +16,7 @@ class Dino implements Game {
   sfx?: Sfx;
   W = 0; H = 0; u = 0; gy = 0; dx = 0;
   h = 0; vy = 0; t = 0; dist = 0; next = 0; ducking = false;
+  era = 0;
   obs: Obs[] = [];
   seed = (Math.random() * 2 ** 32) >>> 0;
 
@@ -30,7 +31,7 @@ class Dino implements Game {
   snapshot(): Snap {
     return {
       score: this.score, h: this.h, vy: this.vy, t: this.t, dist: this.dist, next: this.next,
-      ducking: this.ducking, seed: this.seed, obs: this.obs.map((o) => ({ ...o })), dx: this.dx,
+      ducking: this.ducking, seed: this.seed, obs: this.obs.map((o) => ({ ...o })), dx: this.dx, era: this.era,
     };
   }
   restore(s: unknown) {
@@ -87,6 +88,7 @@ class Dino implements Game {
       const k = i.keys, mv = (k.has("ArrowRight") || k.has("d") ? 1 : 0) - (k.has("ArrowLeft") || k.has("a") ? 1 : 0);
       this.dx = Math.min(this.W * 0.55, Math.max(this.W * 0.04, this.dx + mv * this.W * 0.4 * dt));
     }
+    if (duck && !this.ducking && this.h === 0) this.sfx?.("duck");
     this.ducking = duck;
 
     const g = H * 5 * (duck && this.h > 0 ? 3 : 1), v0 = H * 1.9;
@@ -94,14 +96,20 @@ class Dino implements Game {
     if (this.h > 0 || this.vy > 0) {
       this.vy -= g * dt;
       this.h += this.vy * dt;
-      if (this.h <= 0) { this.h = 0; this.vy = 0; }
+      if (this.h <= 0) { this.h = 0; this.vy = 0; this.sfx?.("land"); }
     }
 
     this.dist += sp * dt;
     const prev = this.score;
     this.score = Math.floor(this.dist / (u * 8));
-    if (Math.floor(this.score / 100) > Math.floor(prev / 100)) this.sfx?.("point");
-    for (const o of this.obs) o.x -= sp * (o.bird ? 1.1 : 1) * dt;
+    const eraNow = eraAt(this.exactScore).dominant;
+    if (eraNow !== this.era) { this.era = eraNow; this.sfx?.("era", eraNow); }
+    else if (Math.floor(this.score / 100) > Math.floor(prev / 100)) this.sfx?.("point");
+    for (const o of this.obs) {
+      o.x -= sp * (o.bird ? 1.1 : 1) * dt;
+      // a bird flapping past overhead (or just cleared) gets a whoosh
+      if (o.bird && !o.passed && o.x + this.width(o) < this.dx) { o.passed = true; this.sfx?.("whoosh"); }
+    }
     this.obs = this.obs.filter((o) => o.x + this.width(o) > -10);
     this.next -= sp * dt;
     if (this.next <= 0) {
