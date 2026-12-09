@@ -32,14 +32,13 @@ export const USER = {
 - **Mission:** Creating software that delivers exceptional user experiences while constantly adapting to stay at the forefront of technology.`,
   jobs: [
     {
-      title: "Co-founder",
+      title: "Freelancer & Co-founder",
       company: "Wydiz",
-      website: "https://www.wydiz.com/",
     },
     {
       title: "Executive Officer (IT)",
       company: "UCSI University BD",
       website: "https://www.bangladesh.ucsiuniversity.edu.my/",
     },
-  ],
+  ] as { title: string; company: string; website?: string }[],
 };

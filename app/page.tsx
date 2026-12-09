@@ -32,7 +32,7 @@ import { ProjectCard } from "@/components/project-card";
 import Link from "next/link";
 
 const JOB_ICONS: Record<string, React.ReactNode> = {
-  "Co-founder": <LightbulbIcon />,
+  "Freelancer & Co-founder": <LightbulbIcon />,
   "Executive Officer (IT)": <BriefcaseBusinessIcon />,
 };
 
@@ -117,9 +117,13 @@ export default async function Home() {
               <IntroItemIcon>{JOB_ICONS[job.title] ?? <BriefcaseBusinessIcon />}</IntroItemIcon>
               <IntroItemContent>
                 {job.title} @{" "}
-                <IntroItemLink href={job.website} className="ml-0.5 font-medium">
-                  {job.company}
-                </IntroItemLink>
+                {job.website ? (
+                  <IntroItemLink href={job.website} className="ml-0.5 font-medium">
+                    {job.company}
+                  </IntroItemLink>
+                ) : (
+                  <span className="ml-0.5 font-medium">{job.company}</span>
+                )}
               </IntroItemContent>
             </IntroItem>
           ))}
