@@ -10,6 +10,8 @@ import { TECH_GROUPS, TECH_STACK } from "@/data/tech-stack";
 const N = TECH_GROUPS.length;
 /** three copies of the groups: we always sit in the middle one and quietly jump back after scrolling into a copy */
 const SLIDES = [0, 1, 2].flatMap((copy) => TECH_GROUPS.map((group) => ({ group, copy })));
+/** auto-advance (content moves right → left) */
+const AUTOPLAY_MS = 3500;
 
 export function TechStackCarousel() {
   const trackRef = useRef<HTMLDivElement>(null);
@@ -18,6 +20,8 @@ export function TechStackCarousel() {
   const raw = useRef(N);
   const drag = useRef<{ x: number; left: number; start: number; moved: boolean } | null>(null);
   const suppressClick = useRef(false);
+  /** reasons to hold autoplay: hover, keyboard focus, touch */
+  const hold = useRef({ hover: false, focus: false, touch: false });
 
   const nearestSlide = useCallback(() => {
     const el = trackRef.current;
@@ -127,8 +131,31 @@ export function TechStackCarousel() {
 
   const step = (dir: 1 | -1) => scrollToSlide(raw.current + dir);
 
+  useEffect(() => {
+    const el = trackRef.current;
+    if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let visible = false;
+    const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; }, { threshold: 0.5 });
+    io.observe(el);
+    const id = window.setInterval(() => {
+      const h = hold.current;
+      if (!visible || document.hidden || drag.current || h.hover || h.focus || h.touch) return;
+      const slide = el.children[Math.min(3 * N - 1, raw.current + 1)] as HTMLElement | undefined;
+      if (slide) el.scrollTo({ left: slide.offsetLeft - el.offsetLeft, behavior: "smooth" });
+    }, AUTOPLAY_MS);
+    return () => { io.disconnect(); clearInterval(id); };
+  }, []);
+
   return (
-    <div className="flex flex-col gap-3">
+    <div
+      className="flex flex-col gap-3"
+      onPointerEnter={(e) => { if (e.pointerType === "mouse") hold.current.hover = true; }}
+      onPointerLeave={(e) => { if (e.pointerType === "mouse") hold.current.hover = false; }}
+      onTouchStart={() => { hold.current.touch = true; }}
+      onTouchEnd={() => { setTimeout(() => { hold.current.touch = false; }, AUTOPLAY_MS); }}
+      onFocus={(e) => { if (e.target.matches(":focus-visible")) hold.current.focus = true; }}
+      onBlur={() => { hold.current.focus = false; }}
+    >
       <div
         ref={trackRef}
         onPointerDown={onPointerDown}
