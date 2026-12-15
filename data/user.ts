@@ -12,14 +12,12 @@ export const USER = {
   avatarDark: "/images/me-black.png",
   avatarLight: "/images/me-white.png",
   flipSentences: [
-    "Fullstack Developer",
     "Web Developer",
-    "App Developer",
-    "Vibe Coder",
-    "Flutter Developer",
-    "React & Next.js Dev",
-    "AI-Powered Builder",
+    "Tech Enthusiast",
+    "Dedicated Professional",
     "Researcher",
+    "App Developer",
+    "Educator",
   ],
   about: `- **Fullstack developer** (frontend, backend, and mobile) with expertise in **React.js**, **Next.js**, **Node.js**, **Flutter**, and **JavaScript** — building web and mobile applications with a focus on clean architecture and attention to detail.
 - Co-founder of **Wydiz** — a results-driven web studio delivering premium websites in a **7–10 day sprint**: clear offers, clean design, strong CTAs, and mobile-first performance built for businesses that need results, not just aesthetics.
@@ -39,6 +37,11 @@ export const USER = {
       title: "Executive Officer (IT)",
       company: "UCSI University BD",
       website: "https://www.bangladesh.ucsiuniversity.edu.my/",
+    },
+    {
+      title: "Published Researcher",
+      company: "IEEE ICCIT 2025 & Elsevier SSHO",
+      website: "https://doi.org/10.1109/ICCIT68739.2025.11491167",
     },
   ] as { title: string; company: string; website?: string }[],
 };
