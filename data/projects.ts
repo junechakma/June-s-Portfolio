@@ -753,12 +753,23 @@ Mobile Engineer — built the Flutter app, billing and push notifications.
   },
   {
     slug: "chakma-phonetic-keyboard",
-    name: "Chakma Phonetic Keyboard",
+    name: "ChangmaBhach — Chakma Phonetic Keyboard",
     desc: "Chakma script input & transliteration engines",
     category: "website",
+    href: "https://changmabhach.junechakma.com",
     github: "https://github.com/junechakma/chakma-phonetic-keyboard",
     date: "2026-08-23",
-    tags: ["JavaScript", "Unicode", "NLP"],
+    images: [
+      "/project/hero/chakma-phonetic-keyboard.jpg",
+      "/project/chakma-phonetic-keyboard/01-hero.jpg",
+      "/project/chakma-phonetic-keyboard/02-roman-to-chakma.jpg",
+      "/project/chakma-phonetic-keyboard/03-chakma-to-roman.jpg",
+      "/project/chakma-phonetic-keyboard/04-rulebook.jpg",
+      "/project/chakma-phonetic-keyboard/05-orthographic-rules.jpg",
+      "/project/chakma-phonetic-keyboard/06-references.jpg",
+      "/project/chakma-phonetic-keyboard/07-docs.jpg",
+    ],
+    tags: ["JavaScript", "Unicode", "NLP", "Transliteration"],
     content: `Chakma Script Tools — three transliteration engines around the Chakma script, plus web pages that drive them.
 
 ## Features
