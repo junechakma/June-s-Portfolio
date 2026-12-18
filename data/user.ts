@@ -8,6 +8,7 @@ export const USER = {
   email: "junechakma50@gmail.com",
   phone: "+8801533552438",
   phoneDisplay: "+880 1533 552438",
+  whatsappUrl: `https://wa.me/8801533552438?text=${encodeURIComponent("Hi June, I found your portfolio and would like to talk.")}`,
   timeZone: "Asia/Dhaka",
   avatarDark: "/images/me-black.png",
   avatarLight: "/images/me-white.png",
