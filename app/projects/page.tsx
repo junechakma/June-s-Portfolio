@@ -9,6 +9,7 @@ import { ProjectFilterTabs } from "@/components/project-filter-tabs";
 export const metadata: Metadata = {
   title: "Projects",
   description: "A collection of projects built by June Chakma.",
+  alternates: { canonical: "/projects" },
 };
 
 export default async function ProjectsPage({

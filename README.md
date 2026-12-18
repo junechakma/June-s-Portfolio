@@ -1,4 +1,4 @@
-# june-chakma.vercel.app
+# junechakma.com
 
 A minimal, fast portfolio built with Next.js — showcasing the work of June Chakma, a fullstack & mobile developer from Dhaka, Bangladesh.
 
@@ -47,6 +47,6 @@ The portfolio exposes machine-readable content for AI assistants:
 
 ## License
 
-MIT © [June Chakma](https://june-chakma.vercel.app)
+MIT © [June Chakma](https://junechakma.com)
 
 Inspired by [abdulrehmanwaseem/My-Portfolio](https://github.com/abdulrehmanwaseem/My-Portfolio).

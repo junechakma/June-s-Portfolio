@@ -1,6 +1,6 @@
 <SYSTEM>This document contains comprehensive information about June Chakma's professional profile and portfolio. It includes personal details, work experience, education, projects, training, research, and achievements. This data is formatted for consumption by Large Language Models (LLMs) to provide accurate and up-to-date information about June Chakma's background, skills, and expertise.</SYSTEM>
 
-# june-chakma.vercel.app
+# junechakma.com
 
 > A minimal portfolio showcasing the work of June Chakma — fullstack & mobile developer from Dhaka, Bangladesh.
 
@@ -24,7 +24,7 @@ June Chakma is a fullstack developer (frontend, backend, and mobile) with expert
 - Location: West Kazipara, Mirpur, Dhaka, Bangladesh
 - Email: junechakma50@gmail.com
 - Phone: +8801533552438
-- Portfolio: https://june-chakma.vercel.app
+- Portfolio: https://junechakma.com
 - GitHub: https://github.com/junechakma
 
 ### Portfolio Easter Egg
@@ -329,13 +329,13 @@ URL: https://qamlacrew.com/
 
 ML-powered Chakma language learning app
 
-URL: https://june-chakma.vercel.app/apps/changmabhach.html
+URL: https://junechakma.com/apps/changmabhach.html
 
 ### Buddhimotta
 
 Multiple intelligence assessment app
 
-URL: https://june-chakma.vercel.app/apps/changmabhach.html
+URL: https://junechakma.com/apps/changmabhach.html
 
 ### Mitschke Immo
 
@@ -379,7 +379,7 @@ Key contributions: a machine-readable romanisation proposal, a syllable-bufferin
 
 Evaluation on a 1,154-sentence aligned corpus (Bangla / Chakma / romanised / POS) — round-trip fidelity currently 62.4%, with failures being categorised for the results section. Next: user validation with native typists.
 
-Link: https://june-chakma.vercel.app/projects/chakma-phonetic-keyboard
+Link: https://junechakma.com/projects/chakma-phonetic-keyboard
 
 ### Changma — RAG-based Chakma Translation System
 
@@ -391,7 +391,7 @@ Original data assets: a 22,352-entry Chakma ↔ Bengali dictionary OCR'd from tw
 
 System: Supabase / pgvector with HNSW indexes and trigram fallback, Gemini embeddings and generation, and a checkpointed, rate-limit-aware ingestion pipeline.
 
-Link: https://june-chakma.vercel.app/projects/chakma-translator
+Link: https://junechakma.com/projects/chakma-translator
 
 ## Achievements
 

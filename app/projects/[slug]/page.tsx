@@ -29,9 +29,24 @@ export async function generateMetadata({
   const { slug } = await params;
   const project = getProjectBySlug(slug);
   if (!project) return {};
+  const image = project.images?.[0];
   return {
     title: project.name,
     description: project.desc,
+    alternates: { canonical: `/projects/${project.slug}` },
+    openGraph: {
+      type: "article",
+      url: `/projects/${project.slug}`,
+      title: project.name,
+      description: project.desc,
+      ...(image ? { images: [{ url: image }] } : {}),
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: project.name,
+      description: project.desc,
+      ...(image ? { images: [image] } : {}),
+    },
   };
 }
 

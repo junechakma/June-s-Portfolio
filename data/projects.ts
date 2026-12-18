@@ -948,7 +948,7 @@ Full Stack Engineer — built the application form, PHP API and React dashboard.
     name: "ChangmaBhach",
     desc: "ML-powered Chakma language learning app",
     category: "app",
-    href: "https://june-chakma.vercel.app/apps/changmabhach.html",
+    href: "https://junechakma.com/apps/changmabhach.html",
     date: "2023-08-01",
     images: [
       "/project/hero/changmabhach.jpg",
@@ -991,7 +991,7 @@ Full-Stack Engineer — built the mobile app, trained the ML model, and integrat
     name: "Buddhimotta",
     desc: "Multiple intelligence assessment app",
     category: "app",
-    href: "https://june-chakma.vercel.app/apps/changmabhach.html",
+    href: "https://junechakma.com/apps/changmabhach.html",
     date: "2023-05-01",
     images: [
       "/project/buddhimotta/buddhimotta.png",

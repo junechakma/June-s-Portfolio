@@ -23,11 +23,10 @@ June Chakma is a fullstack developer (frontend, backend, and mobile) with expert
 ### Personal Information
 
 - Name: June Chakma
-- Birth Date: January 1st, 2000
 - Location: West Kazipara, Mirpur, Dhaka, Bangladesh
 - Email: junechakma50@gmail.com
 - Phone: +8801533552438
-- Portfolio: https://june-chakma.vercel.app
+- Portfolio: https://junechakma.com
 - GitHub: https://github.com/junechakma
 
 ### Portfolio Easter Egg
@@ -78,7 +77,7 @@ ${PROJECTS.map((p) => `### ${p.name}\n\n${p.desc}${p.href ? `\n\nURL: ${p.href}`
 
   const researchText = `## Research
 
-${RESEARCH.map((r) => `### ${r.title}\n\n${r.subtitle} · ${r.date}\n\n${r.description.replace(/\*\*/g, "")}${r.link ? `\n\nLink: https://june-chakma.vercel.app${r.link}` : ""}`).join("\n\n")}
+${RESEARCH.map((r) => `### ${r.title}\n\n${r.subtitle} · ${r.date}\n\n${r.description.replace(/\*\*/g, "")}${r.link ? `\n\nLink: https://junechakma.com${r.link}` : ""}`).join("\n\n")}
 `;
 
   const achievementsText = `## Achievements
@@ -88,7 +87,7 @@ ${ACHIEVEMENTS.map((a) => `### ${a.title}\n\n${a.subtitle} · ${a.date}\n\n${a.d
 
   return `<SYSTEM>This document contains comprehensive information about June Chakma's professional profile and portfolio. It includes personal details, work experience, education, projects, training, research, and achievements. This data is formatted for consumption by Large Language Models (LLMs) to provide accurate and up-to-date information about June Chakma's background, skills, and expertise.</SYSTEM>
 
-# june-chakma.vercel.app
+# junechakma.com
 
 > A minimal portfolio showcasing the work of June Chakma — fullstack & mobile developer from Dhaka, Bangladesh.
 

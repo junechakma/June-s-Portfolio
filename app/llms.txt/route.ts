@@ -1,8 +1,8 @@
-const content = `# june-chakma.vercel.app
+const content = `# junechakma.com
 
 > A minimal portfolio showcasing the work of June Chakma — fullstack & mobile developer from Dhaka, Bangladesh.
 
-- [About](https://june-chakma.vercel.app/llms-full.txt): Full profile including experience, education, projects, training, and achievements.
+- [About](https://junechakma.com/llms-full.txt): Full profile including experience, education, projects, training, and achievements.
 
 ## Quick Overview
 
