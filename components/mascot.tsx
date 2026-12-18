@@ -1,6 +1,7 @@
 "use client";
 
 import {
+  AnimatePresence,
   animate,
   motion,
   useMotionValue,
@@ -10,6 +11,7 @@ import {
   type TargetAndTransition,
 } from "motion/react";
 import { useEffect, useId, useRef, useState } from "react";
+import { usePathname } from "next/navigation";
 
 const DRAG_THRESHOLD = 8;
 const EYE_RANGE = 5; // max eye offset in SVG units
@@ -695,6 +697,10 @@ export function Mascot() {
   const [energy, setEnergy] = useState<Energy>("mid");
   const [grabbing, setGrabbing] = useState(false);
   const [scrollBody, setScrollBody] = useState<Body | undefined>();
+  const [speech, setSpeech] = useState<string | null>(null);
+  const pathname = usePathname();
+  // The scroll hint is about the home page: never show it anywhere else.
+  const bubble = pathname === "/" ? speech : null;
 
   const eyeX = useMotionValue(0);
   const eyeY = useMotionValue(0);
@@ -1100,6 +1106,7 @@ export function Mascot() {
       const dt = Math.max(now - lastScrollT, 1);
       lastScrollY = window.scrollY;
       lastScrollT = now;
+      if (window.scrollY > 40) hideHint();
       if (Math.abs(dy) < 2) return;
       wake();
       lastMove = Date.now();
@@ -1263,6 +1270,38 @@ export function Mascot() {
       700
     );
 
+    // First landing on the home page this session: ask the visitor to scroll down.
+    // He stops asking once they scroll, or after a while.
+    const HINT_KEY = "mascot:scroll-hint";
+    let hinting = false;
+    const hideHint = () => {
+      if (!hinting) return;
+      hinting = false;
+      clearT("hintOff");
+      setSpeech(null);
+    };
+    let hintSeen = true;
+    try {
+      hintSeen = sessionStorage.getItem(HINT_KEY) === "1";
+    } catch {}
+    const canScroll = document.documentElement.scrollHeight > window.innerHeight + 200;
+    if (!hintSeen && window.location.pathname === "/" && window.scrollY < 40 && canScroll) {
+      setT(
+        "hint",
+        () => {
+          if (window.scrollY > 40) return;
+          try {
+            sessionStorage.setItem(HINT_KEY, "1");
+          } catch {}
+          hinting = true;
+          setSpeech(memory.visits === 1 ? "Hi, scroll for more 👇" : "Scroll for more 👇");
+          show("Excited", 1200);
+          setT("hintOff", hideHint, 9000);
+        },
+        memory.visits === 1 ? 3400 : 2400
+      );
+    }
+
     // Mood drifts back to calm; resting face, breathing and memory follow.
     const tick = setInterval(() => {
       mood.v *= 0.95;
@@ -1419,6 +1458,22 @@ export function Mascot() {
         energy={energy}
         bodyOverride={scrollBody}
       />
+      <AnimatePresence>
+        {bubble && (
+          <motion.div
+            key={bubble}
+            role="status"
+            initial={{ opacity: 0, y: 6, scale: 0.9 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 4, scale: 0.95 }}
+            transition={{ type: "spring", stiffness: 380, damping: 24 }}
+            className="pointer-events-none absolute right-1 bottom-full mb-2 origin-bottom-right whitespace-nowrap rounded-xl border border-edge bg-background px-3 py-1.5 font-mono text-xs text-foreground shadow-sm"
+          >
+            {bubble}
+            <span className="absolute -bottom-[5px] right-6 size-2.5 rotate-45 border-r border-b border-edge bg-background" />
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 }
